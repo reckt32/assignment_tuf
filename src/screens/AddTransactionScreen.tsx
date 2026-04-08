@@ -40,24 +40,7 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Text style={[styles.title, { color: colors.text }]}>Add Transaction</Text>
 
-        <View style={styles.typeToggle}>
-          {(['expense', 'income'] as const).map((t) => (
-            <TouchableOpacity
-              key={t}
-              onPress={() => setType(t)}
-              style={[
-                styles.typeBtn,
-                type === t
-                  ? { backgroundColor: t === 'expense' ? colors.error : colors.success }
-                  : { backgroundColor: colors.card },
-              ]}
-            >
-              <Text style={[styles.typeText, { color: type === t ? '#FFF' : colors.textSecondary }]}>
-                {t.charAt(0).toUpperCase() + t.slice(1)}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+
 
         <FormInput
           label="Amount"
@@ -85,6 +68,7 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
         />
 
         <AnimatedButton
+          variant="solid"
           title="Save Transaction"
           onPress={handleSubmit}
           disabled={loading}

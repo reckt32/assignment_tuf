@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   cardNumber: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-SemiBold',
     fontSize: 18,
     fontWeight: '600',
     letterSpacing: 2.5,
@@ -76,13 +76,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-Regular',
     fontSize: 10,
     color: 'rgba(255,255,255,0.7)',
     marginBottom: 4,
   },
   value: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-SemiBold',
     fontSize: 14,
     fontWeight: '600',
     color: '#FFF',

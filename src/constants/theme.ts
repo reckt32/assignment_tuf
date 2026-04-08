@@ -76,30 +76,27 @@ export type ColorPalette = typeof darkColors;
 
 export const typography = {
   logo: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-Bold',
     fontSize: 24,
-    fontWeight: '700' as const,
     letterSpacing: -0.5,
     lineHeight: 32,
   },
   h1: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-Bold',
     fontSize: 24,
-    fontWeight: '700' as const,
     letterSpacing: -0.5,
     lineHeight: 32,
   },
   h2: {
-    fontFamily: 'Inter',
+    fontFamily: 'Inter-SemiBold',
     fontSize: 18,
-    fontWeight: '600' as const,
     letterSpacing: -0.3,
     lineHeight: 24,
   },
-  cardTitle: { fontFamily: 'Inter', fontSize: 20, fontWeight: '500' as const, letterSpacing: -0.45, lineHeight: 28 },
-  body: { fontFamily: 'Inter', fontSize: 16, fontWeight: '400' as const, letterSpacing: -0.31, lineHeight: 24 },
-  label: { fontFamily: 'Inter', fontSize: 14, fontWeight: '500' as const, letterSpacing: -0.15, lineHeight: 14 },
-  buttonText: { fontFamily: 'Inter', fontSize: 14, fontWeight: '500' as const, letterSpacing: -0.15, lineHeight: 20 },
+  cardTitle: { fontFamily: 'Inter-Medium', fontSize: 20, letterSpacing: -0.45, lineHeight: 28 },
+  body: { fontFamily: 'Inter-Regular', fontSize: 16, letterSpacing: -0.31, lineHeight: 24 },
+  label: { fontFamily: 'Inter-Medium', fontSize: 14, letterSpacing: -0.15, lineHeight: 14 },
+  buttonText: { fontFamily: 'Inter-Medium', fontSize: 14, letterSpacing: -0.15, lineHeight: 20 },
 };
 
 export const spacing = {

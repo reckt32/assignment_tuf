@@ -85,7 +85,7 @@ export default function BalancesScreen() {
         {/* Margin Stats via GradientCard */}
         <GradientCard style={styles.gradientCard}>
           <View style={styles.marginInfo}>
-            <Text style={{ fontFamily: 'Inter', fontSize: 12, fontWeight: '500', color: colors.textMuted }}>
+            <Text style={{ fontFamily: 'Inter-Medium', fontSize: 12, color: colors.textMuted }}>
               Current margin: April Spendings
             </Text>
             <View style={styles.marginAmountRow}>

@@ -95,9 +95,8 @@ export default function SpendingChart() {
               <SvgText
                 x={x + barWidth / 2}
                 y={chartHeight + 20}
-                fontSize={12}
-                fontFamily="Inter"
-                fontWeight="500"
+                fontSize={10}
+                fontFamily="Inter-Medium"
                 fill={colors.textSecondary}
                 textAnchor="middle"
               >

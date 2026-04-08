@@ -79,8 +79,8 @@ export default function ProfileScreen() {
 
         <View style={styles.profileContainer}>
           <View style={styles.avatarSection}>
-            <View style={[styles.avatarBox, { backgroundColor: colors.textInverse }]}>
-              <Text style={[typography.body, { color: '#171717', fontWeight: '700', fontSize: 14 }]}>
+            <View style={[styles.avatarBox, { backgroundColor: colors.textMain }]}>
+              <Text style={[typography.body, { color: colors.background, fontWeight: '700', fontSize: 16 }]}>
                 {initial}
               </Text>
             </View>
@@ -89,14 +89,14 @@ export default function ProfileScreen() {
             </Text>
           </View>
 
-          <View style={[styles.tabList, { backgroundColor: colors.tabListBg }]}>
+          <View style={[styles.tabList, { backgroundColor: mode === 'dark' ? '#2A2A2A' : '#EAEAEA' }]}>
             {(['preview', 'edit'] as const).map((t) => (
               <TouchableOpacity
                 key={t}
                 onPress={() => setTab(t)}
-                style={[styles.tabBtn, tab === t && { backgroundColor: colors.textInverse }]}
+                style={[styles.tabBtn, tab === t && { backgroundColor: colors.textMain }]}
               >
-                <Text style={[typography.body, { fontSize: 14, fontWeight: '500', color: tab === t ? '#171717' : colors.textSecondary }]}>
+                <Text style={[typography.body, { fontSize: 14, fontWeight: '500', color: tab === t ? colors.background : colors.textSecondary }]}>
                   {t.charAt(0).toUpperCase() + t.slice(1)}
                 </Text>
               </TouchableOpacity>
@@ -105,19 +105,19 @@ export default function ProfileScreen() {
 
           {tab === 'preview' ? (
             <View style={styles.previewPanel}>
-              <View style={[styles.infoCard, { borderColor: colors.border }]}>
+              <View style={styles.infoRow}>
                 <Text style={[typography.body, { fontWeight: '500', color: colors.textSecondary }]}>
-                  Total spendings: {formatCurrency(stats.totalExpenses)}
+                  Total spendings: <Text style={{ color: colors.textMain, fontWeight: '700' }}>{formatCurrency(stats.totalExpenses)}</Text>
                 </Text>
               </View>
-              <View style={[styles.infoCard, { borderColor: colors.border }]}>
+              <View style={styles.infoRow}>
                 <Text style={[typography.body, { fontWeight: '500', color: colors.textSecondary }]}>
-                  Email : {user?.email || 'N/A'}
+                  Email : <Text style={{ color: colors.textMain, fontWeight: '700' }}>{user?.email || 'N/A'}</Text>
                 </Text>
               </View>
-              <View style={[styles.infoCard, { borderColor: colors.border }]}>
+              <View style={styles.infoRow}>
                 <Text style={[typography.body, { fontWeight: '500', color: colors.textSecondary }]}>
-                  Balance : {formatCurrency(stats.netBalance)}
+                  Balance : <Text style={{ color: colors.textMain, fontWeight: '700' }}>{formatCurrency(stats.netBalance)}</Text>
                 </Text>
               </View>
             </View>
@@ -127,16 +127,16 @@ export default function ProfileScreen() {
               <FormInput label="Email" value={email} onChangeText={setEmail} error={errors.email} placeholder="Enter your email" keyboardType="email-address" />
               <FormInput label="Password" value={password} onChangeText={setPassword} error={errors.password} placeholder="Create a password" isPassword />
               <FormInput label="Confirm Password" value={confirmPassword} onChangeText={setConfirmPassword} error={errors.confirmPassword} placeholder="Confirm your password" isPassword />
-              <AnimatedButton title="Update Details" onPress={handleUpdate} disabled={saving} />
+              <AnimatedButton variant="solid" title="Update Details" onPress={handleUpdate} disabled={saving} />
+              
+              <TouchableOpacity
+                onPress={signOut}
+                style={[styles.signOutBtn, { backgroundColor: colors.cardAlt }]}
+              >
+                <Text style={[typography.body, { color: colors.error, fontWeight: '600' }]}>Sign Out</Text>
+              </TouchableOpacity>
             </View>
           )}
-
-          <TouchableOpacity
-            onPress={signOut}
-            style={[styles.signOutBtn, { borderColor: colors.error, backgroundColor: colors.error + '11' }]}
-          >
-            <Text style={[typography.body, { color: colors.error, fontWeight: '600' }]}>Sign Out</Text>
-          </TouchableOpacity>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -204,18 +204,16 @@ const styles = StyleSheet.create({
   },
   previewPanel: {
     gap: spacing.sm,
+    marginTop: spacing.sm,
   },
-  infoCard: {
+  infoRow: {
     paddingVertical: spacing.sm,
-    borderWidth: borders.thin,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
   },
   signOutBtn: { 
     marginTop: spacing.xxl, 
     paddingVertical: spacing.md, 
     borderRadius: radius.md, 
-    borderWidth: 1, 
     alignItems: 'center',
     marginHorizontal: spacing.sm,
   },

@@ -10,7 +10,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 interface AnimatedButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'gradient' | 'outline' | 'primary';
+  variant?: 'gradient' | 'outline' | 'primary' | 'solid';
   style?: ViewStyle;
   textStyle?: TextStyle;
   disabled?: boolean;
@@ -56,6 +56,20 @@ export default function AnimatedButton({
         >
           <Text style={[typography.buttonText, { color: '#ffffff' }, textStyle]}>{title}</Text>
         </LinearGradient>
+      </AnimatedPressable>
+    );
+  }
+
+  if (variant === 'solid') {
+    return (
+      <AnimatedPressable
+        onPress={onPress}
+        onPressIn={handlePressIn}
+        onPressOut={handlePressOut}
+        disabled={disabled}
+        style={[animatedStyle, styles.primary, { backgroundColor: colors.textMain, opacity: disabled ? 0.5 : 1 }, style]}
+      >
+        <Text style={[typography.buttonText, { color: colors.background }, textStyle]}>{title}</Text>
       </AnimatedPressable>
     );
   }
