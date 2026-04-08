@@ -13,24 +13,47 @@ interface GradientCardProps {
 }
 
 export default function GradientCard({ children, style, gradientColors, start, end }: GradientCardProps) {
-  const colors = useThemeStore((s) => s.colors);
+  const { colors, mode } = useThemeStore();
 
   return (
-    <LinearGradient
-      colors={(gradientColors || [colors.gradientStart, colors.gradientEnd]) as [string, string, ...string[]]}
-      start={start || { x: 0, y: 0 }}
-      end={end || { x: 1, y: 1 }}
-      style={[styles.card, style]}
-    >
+    <View style={[{ backgroundColor: colors.cardAlt }, styles.card, style]}>
+      <LinearGradient
+        colors={(gradientColors || [colors.gradientCardStart, colors.gradientCardEnd]) as [string, string, ...string[]]}
+        start={start || { x: 0, y: 0 }}
+        end={end || { x: 1, y: 1 }}
+        style={StyleSheet.absoluteFillObject}
+      />
+      {/* Simulate Inner Shadow using Border properties on a pseudo-element overlay */}
+      <View 
+        style={[
+          styles.innerShadowOverlay, 
+          {
+            borderTopColor: mode === 'dark' ? 'rgba(250, 250, 250, 0.15)' : 'rgba(0, 0, 0, 0.05)',
+            borderLeftColor: mode === 'dark' ? 'rgba(250, 250, 250, 0.15)' : 'rgba(0, 0, 0, 0.05)',
+            borderBottomColor: mode === 'dark' ? 'rgba(0, 0, 0, 0.25)' : 'rgba(255, 255, 255, 0.5)',
+            borderRightColor: mode === 'dark' ? 'rgba(0, 0, 0, 0.25)' : 'rgba(255, 255, 255, 0.5)',
+          }
+        ]} 
+        pointerEvents="none" 
+      />
       {children}
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: radius.logo, // Figma says 16 for Pastel Card. `radius.logo` is 16. We'll use 16 explicitly or radius.logo
+    borderRadius: 14, // Exact rounded corners from Figma
     padding: spacing.xl,
     overflow: 'hidden',
+    position: 'relative',
+  },
+  innerShadowOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 14,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderBottomWidth: 1,
   },
 });

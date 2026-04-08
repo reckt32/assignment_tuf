@@ -1,14 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Switch } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useThemeStore } from '../store/useThemeStore';
-import { useMonthlyStats } from '../hooks/useMonthlyStats';
 import CreditGauge from '../components/CreditGauge';
 import SpendingChart from '../components/SpendingChart';
+import GradientCard from '../components/GradientCard';
 import ThemeToggle from '../components/ThemeToggle';
-import { formatCurrency } from '../utils/formatters';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { typography, spacing, radius, borders } from '../constants/theme';
+import { typography, spacing, borders } from '../constants/theme';
 
 const CURRENCIES = [
   { code: 'CAD', name: 'Canadian Dollar', enabled: true },
@@ -18,88 +16,88 @@ const CURRENCIES = [
 
 export default function BalancesScreen() {
   const { colors, mode } = useThemeStore();
-  const stats = useMonthlyStats();
 
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
-      {mode === 'dark' && (
-        <LinearGradient
-          colors={[colors.appBgGradientStart, colors.appBgGradientEnd]}
-          style={StyleSheet.absoluteFillObject}
-        />
-      )}
       <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
-      {/* Top Bar identical to Home Header */}
-      <View style={[styles.topBar, mode === 'light' && { backgroundColor: colors.background }]}>
-        <View style={styles.topBarLeft}>
-          <View style={[styles.miniLogo, { backgroundColor: colors.accent }]}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.textInverse }}>P</Text>
+        {/* Top Bar */}
+        <View style={[
+          styles.topBar, 
+          { backgroundColor: colors.overlay, borderBottomColor: colors.border }
+        ]}>
+          <View style={styles.topBarLeft}>
+            <View style={[styles.miniLogo, { backgroundColor: colors.accent }]}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.textInverse }}>P</Text>
+            </View>
+            <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>PayU</Text>
           </View>
-          <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>PayU</Text>
-        </View>
-        <View style={styles.topBarRight}>
-          <ThemeToggle />
-          <View style={styles.bellBtn}>
-            <MaterialCommunityIcons name="bell-outline" size={24} color={colors.textMain} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>2</Text>
+          <View style={styles.topBarRight}>
+            <ThemeToggle />
+            <View style={styles.bellBtn}>
+              <MaterialCommunityIcons name="bell-outline" size={24} color={colors.textMain} />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>2</Text>
+              </View>
             </View>
           </View>
         </View>
-      </View>
 
-      <View style={styles.greetingBlock}>
-        <Text style={[typography.h1, { fontSize: 20, fontWeight: '600', letterSpacing: -0.45, color: colors.textMain }]}>
-          Your Balances
-        </Text>
-        <Text style={[typography.body, { color: colors.textSecondary, marginTop: 4, letterSpacing: -0.31 }]}>
-          Manage your multi-currency accounts
-        </Text>
-      </View>
-
-      <View style={[styles.section, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: borders.thin }]}>
-        <View style={styles.marginInfo}>
-          <Text style={[typography.label, { color: colors.textSecondary }]}>Current margin: April Spendings</Text>
-          <View style={styles.marginAmountRow}>
-            <Text style={[typography.h1, { color: colors.textMain, fontSize: 24 }]}>$350.00</Text>
-            <Text style={[typography.h1, { color: colors.textSecondary, fontSize: 24, marginHorizontal: spacing.sm }]}>/</Text>
-            <Text style={[typography.h1, { color: colors.textSecondary, fontSize: 24 }]}>$640.00</Text>
-          </View>
+        {/* Your Balances Heading */}
+        <View style={styles.greetingBlock}>
+          <Text style={[typography.h1, { fontSize: 20, fontWeight: '600', letterSpacing: -0.45, color: colors.textMain }]}>
+            Your Balances
+          </Text>
+          <Text style={[typography.body, { color: colors.textSecondary, marginTop: 4, letterSpacing: -0.31 }]}>
+            Manage your multi-currency accounts
+          </Text>
         </View>
-        <SpendingChart />
-      </View>
 
-      <View style={[styles.section, styles.creditScoreSection, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: borders.thin }]}>
-        <CreditGauge score={660} />
-        <View style={styles.creditScoreInfo}>
-          <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>Your Credit Score is average</Text>
-          <Text style={[typography.label, { color: colors.textSecondary, marginTop: spacing.sm }]}>Last Check on 21 Apr</Text>
+        {/* Donut Semi-Circle Chart (Total Balance representation) */}
+        <CreditGauge />
+
+        {/* Available Currencies */}
+        <View style={styles.sectionHeader}>
+          <Text style={[typography.h1, { fontSize: 20, fontWeight: '600', color: colors.textMain, letterSpacing: -0.45 }]}>
+            Available Currencies
+          </Text>
         </View>
-      </View>
 
-      <View style={[styles.section, { backgroundColor: colors.card, borderColor: colors.border, borderWidth: borders.thin }]}>
-        <Text style={[typography.body, { fontWeight: '600', color: colors.textMain, marginBottom: spacing.md }]}>Available Currencies</Text>
-        {CURRENCIES.map((cur) => (
-          <View key={cur.code} style={[styles.currencyRow, { borderBottomColor: colors.border }]}>
-            <View style={[styles.currencyIcon, { backgroundColor: colors.inputBg, borderColor: colors.border, borderWidth: borders.thin }]}>
-              {cur.code === 'CAD' ? <Text>🇨🇦</Text> : <MaterialCommunityIcons name="currency-usd" size={20} color={colors.accent} />}
-            </View>
+        {/* Currency List */}
+        <View style={{ marginBottom: spacing.md }}>
+          <GradientCard style={{ marginHorizontal: spacing.xl, marginBottom: spacing.md, paddingVertical: 18, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center' }}>
+            <View style={styles.currencyIcon} />
+            
             <View style={styles.currencyInfo}>
-              <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>{cur.code}</Text>
-              <Text style={[typography.label, { color: colors.textSecondary, marginTop: 2 }]}>{cur.name}</Text>
+              <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>CAD</Text>
+              <Text style={[typography.label, { color: colors.textSecondary, marginTop: 2 }]}>Canadian Dollar</Text>
             </View>
-            <Switch
-              value={cur.enabled}
-              trackColor={{ false: colors.border, true: colors.accent }}
-              thumbColor={colors.textInverse}
-            />
-            <Text style={[typography.label, { color: colors.textSecondary, marginLeft: spacing.sm, fontWeight: '500' }]}>
-              {cur.enabled ? 'Enabled' : 'Enable'}
+
+            <MaterialCommunityIcons name="star-outline" size={20} color={colors.textSecondary} style={{ marginRight: spacing.md }} />
+            
+            <View style={[styles.enableBtn, { backgroundColor: mode === 'dark' ? '#2A2A2A' : '#EAEAEA' }]}>
+              <Text style={[typography.body, { fontSize: 13, fontWeight: '500', color: colors.textMain }]}>
+                Enabled
+              </Text>
+            </View>
+          </GradientCard>
+        </View>
+
+        {/* Margin Stats via GradientCard */}
+        <GradientCard style={styles.gradientCard}>
+          <View style={styles.marginInfo}>
+            <Text style={{ fontFamily: 'Inter', fontSize: 12, fontWeight: '500', color: colors.textMuted }}>
+              Current margin: April Spendings
             </Text>
+            <View style={styles.marginAmountRow}>
+              <Text style={[typography.h1, { color: colors.textMain, fontSize: 24, fontWeight: '600' }]}>$350.00</Text>
+              <Text style={[typography.h1, { color: colors.textSecondary, fontSize: 24, marginHorizontal: spacing.sm, fontWeight: '600' }]}>/</Text>
+              <Text style={[typography.h1, { color: colors.textSecondary, fontSize: 24, fontWeight: '600' }]}>$640.00</Text>
+            </View>
           </View>
-        ))}
-      </View>
-    </ScrollView>
+          <SpendingChart />
+        </GradientCard>
+
+      </ScrollView>
     </View>
   );
 }
@@ -111,9 +109,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row', 
     justifyContent: 'space-between', 
     alignItems: 'center', 
-    paddingHorizontal: spacing.lg, 
+    paddingHorizontal: spacing.xl, 
     paddingVertical: spacing.md, 
-    backgroundColor: 'rgba(10, 10, 10, 0.6)' 
+    height: 68.5,
+    borderBottomWidth: 1,
   },
   topBarLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   miniLogo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
@@ -131,40 +130,48 @@ const styles = StyleSheet.create({
     justifyContent: 'center' 
   },
   badgeText: { color: '#FFF', fontSize: 10, fontWeight: '700' },
-  greetingBlock: { paddingHorizontal: spacing.lg, marginVertical: spacing.md, paddingBottom: spacing.sm },
-  section: { 
-    marginHorizontal: spacing.lg, 
-    borderRadius: radius.card, 
-    padding: spacing.lg, 
-    marginBottom: spacing.xl 
+  greetingBlock: { paddingHorizontal: spacing.xl, marginTop: spacing.xl, marginBottom: spacing.sm },
+  sectionHeader: {
+    paddingHorizontal: spacing.xl,
+    marginTop: spacing.xl,
+    marginBottom: spacing.md,
+  },
+  gradientCard: {
+    marginHorizontal: spacing.xl,
+    marginBottom: spacing.lg,
   },
   marginInfo: {
-    marginBottom: spacing.lg,
+    marginBottom: spacing.xs,
   },
   marginAmountRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
     marginTop: spacing.xs,
   },
-  creditScoreSection: {
+  currencyCard: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.lg,
-  },
-  creditScoreInfo: {
-    alignItems: 'center',
-  },
-  currencyRow: { 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    paddingVertical: spacing.md, 
-    borderBottomWidth: 1 
+    marginHorizontal: spacing.xl,
+    paddingVertical: 18,
+    paddingHorizontal: spacing.lg,
+    borderRadius: 14,
+    marginBottom: spacing.sm,
   },
   currencyIcon: { 
-    width: 36, 
-    height: 36, 
-    borderRadius: 18, 
-    alignItems: 'center', 
-    justifyContent: 'center' 
+    width: 26, 
+    height: 26, 
+    backgroundColor: '#FFFFFF',
+    borderRadius: 2,
   },
-  currencyInfo: { flex: 1, marginLeft: spacing.md },
+  currencyInfo: { 
+    flex: 1, 
+    marginLeft: spacing.md 
+  },
+  enableBtn: {
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

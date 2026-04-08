@@ -1,5 +1,6 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
+import { Image, TouchableOpacity, StyleSheet, View } from 'react-native';
+import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -40,53 +41,75 @@ function HomeStackNavigator() {
 
 function MainTabs() {
   const { colors, mode } = useThemeStore();
+  const navigation = useNavigation<any>();
+
   return (
-    <Tab.Navigator
-      screenOptions={{
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors.tabBarBg,
-          borderTopColor: colors.border,
-          borderTopWidth: borders.thin,
-          height: 64, // From Figma bottom bar
-          paddingBottom: 12,
-          paddingTop: 12,
-          position: 'absolute', // To match Figma design over appbg
-          elevation: 0,
-        },
-        tabBarActiveTintColor: colors.textMain, // White in dark mode, black in light mode
-        tabBarInactiveTintColor: colors.textSecondary, // #a1a1a1
-        tabBarLabelStyle: { fontSize: 12, fontFamily: 'Inter', fontWeight: '500' },
-      }}
-    >
-      <Tab.Screen
-        name="Home"
-        component={HomeStackNavigator}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="home-variant-outline" size={20} color={color} />
-          ),
+    <View style={{ flex: 1 }}>
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarStyle: {
+            backgroundColor: colors.tabBarBg,
+            borderTopColor: colors.border,
+            borderTopWidth: borders.thin,
+            height: 68,
+            paddingBottom: 8,
+            paddingTop: 8,
+            position: 'absolute',
+            elevation: 0,
+          },
+          tabBarShowLabel: true,
+          tabBarActiveTintColor: colors.textMain,
+          tabBarInactiveTintColor: colors.textSecondary,
+          tabBarLabelStyle: { fontSize: 10, fontFamily: 'Inter', fontWeight: '500', marginTop: 4 },
         }}
-      />
-      <Tab.Screen
-        name="Balances"
-        component={BalancesScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="wallet-bifold-outline" size={20} color={color} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <MaterialCommunityIcons name="account-outline" size={20} color={color} />
-          ),
-        }}
-      />
-    </Tab.Navigator>
+      >
+        <Tab.Screen
+          name="Home"
+          component={HomeStackNavigator}
+          options={{
+            tabBarIcon: ({ color, size }) => (
+              <MaterialCommunityIcons name="home-variant-outline" size={20} color={color} />
+            ),
+          }}
+        />
+        <Tab.Screen
+          name="Balances"
+          component={BalancesScreen}
+          options={{
+            tabBarLabel: 'Balances',
+            tabBarIcon: ({ color, size }) => (
+              <Image 
+                source={require('../../assets/wallet.png')} 
+                style={{ width: size, height: size, tintColor: color }} 
+                resizeMode="contain" 
+              />
+            ),
+          }}
+        />
+        <Tab.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{
+            tabBarLabel: 'Profile',
+            tabBarIcon: ({ color, size }) => (
+               <Image 
+                source={require('../../assets/profile.png')} 
+                style={{ width: size, height: size, tintColor: color }} 
+                resizeMode="contain" 
+              />
+            ),
+          }}
+        />
+      </Tab.Navigator>
+      
+      <TouchableOpacity
+        style={[styles.fab, { backgroundColor: colors.textMain }]}
+        onPress={() => navigation.navigate('Home', { screen: 'AddTransaction' })}
+      >
+        <MaterialCommunityIcons name="plus" size={28} color={colors.textInverse} />
+      </TouchableOpacity>
+    </View>
   );
 }
 
@@ -125,3 +148,21 @@ export default function RootNavigator() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  fab: {
+    position: 'absolute',
+    right: 20,
+    bottom: 90, 
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    elevation: 4,
+  },
+});

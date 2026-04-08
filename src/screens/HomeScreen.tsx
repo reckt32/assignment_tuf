@@ -49,6 +49,8 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
         </Text>
       </View>
 
+      <DebitCard />
+
       <View style={styles.expensesContainer}>
         <View style={styles.expensesHeader}>
           <Text style={[typography.h2, { color: colors.textMain, letterSpacing: -0.31, fontSize: 18, fontWeight: '600' }]}>
@@ -74,9 +76,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
   );
 
   const renderFooter = () => (
-    <View style={{ paddingBottom: spacing.xxl }}>
-      <DebitCard />
-    </View>
+    <View style={{ paddingBottom: spacing.xxl }} />
   );
 
   return (
@@ -100,12 +100,6 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
       />
-      <TouchableOpacity
-        style={[styles.fab, { backgroundColor: colors.textMain }]}
-        onPress={() => navigation.navigate('AddTransaction')}
-      >
-        <MaterialCommunityIcons name="plus" size={28} color={colors.textInverse} />
-      </TouchableOpacity>
     </View>
   );
 }
@@ -148,8 +142,9 @@ const styles = StyleSheet.create({
   },
   tabList: {
     flexDirection: 'row',
-    borderRadius: 14,
-    height: 36,
+    borderRadius: 16,
+    height: 34,
+    padding: 3,
   },
   tabButton: {
     flex: 1,
@@ -158,19 +153,4 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   tabActive: {},
-  fab: { 
-    position: 'absolute', 
-    right: spacing.xl, 
-    bottom: 40, 
-    width: 56, 
-    height: 56, 
-    borderRadius: 28, 
-    alignItems: 'center', 
-    justifyContent: 'center', 
-    shadowColor: '#000', 
-    shadowOffset: { width: 0, height: 4 }, 
-    shadowOpacity: 0.1, 
-    shadowRadius: 6,
-    elevation: 4
-  },
 });

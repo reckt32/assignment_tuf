@@ -1,43 +1,17 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Svg, { Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Rect, Defs, LinearGradient, Stop, Text as SvgText, Line } from 'react-native-svg';
 import Animated, { useSharedValue, useAnimatedProps, withTiming, Easing } from 'react-native-reanimated';
 import { useThemeStore } from '../store/useThemeStore';
-import { useTransactionStore } from '../store/useTransactionStore';
 import { typography, spacing } from '../constants/theme';
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
-interface DayData {
-  label: string;
-  amount: number;
-}
-
-function getWeeklySpendingData(transactions: any[]): DayData[] {
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const now = new Date();
-  const startOfWeek = new Date(now);
-  startOfWeek.setDate(now.getDate() - now.getDay());
-  startOfWeek.setHours(0, 0, 0, 0);
-
-  const dayTotals = days.map((label) => ({ label, amount: 0 }));
-
-  transactions.forEach((t: any) => {
-    if (t.type !== 'expense') return;
-    const d = new Date(t.date);
-    if (d >= startOfWeek && d <= now) {
-      dayTotals[d.getDay()].amount += t.amount;
-    }
-  });
-
-  return dayTotals;
-}
-
-function BarItem({ x, width, maxHeight, amount, maxAmount, color, delay }: {
-  x: number; width: number; maxHeight: number; amount: number; maxAmount: number; color: string; delay: number;
+function BarItem({ x, width, maxHeight, amount, maxAmount, delay, gradientId, trackColor }: {
+  x: number; width: number; maxHeight: number; amount: number; maxAmount: number; delay: number; gradientId: string; trackColor: string;
 }) {
   const heightValue = useSharedValue(0);
-  const barHeight = maxAmount > 0 ? (amount / maxAmount) * maxHeight : 0;
+  const barHeight = maxAmount > 0 ? Math.max((amount / maxAmount) * maxHeight, 4) : 0;
 
   useEffect(() => {
     heightValue.value = withTiming(barHeight, {
@@ -52,36 +26,60 @@ function BarItem({ x, width, maxHeight, amount, maxAmount, color, delay }: {
   }));
 
   return (
-    <AnimatedRect
-      animatedProps={animatedProps}
-      x={x}
-      width={width}
-      rx={4}
-      fill={color}
-    />
+    <>
+      <Rect x={x} y={0} width={width} height={maxHeight} rx={width / 2} fill={trackColor} />
+      <AnimatedRect
+        animatedProps={animatedProps}
+        x={x}
+        width={width}
+        rx={width / 2}
+        fill={`url(#${gradientId})`}
+      />
+    </>
   );
 }
 
 export default function SpendingChart() {
   const colors = useThemeStore((s) => s.colors);
-  const transactions = useTransactionStore((s) => s.transactions);
-  const data = getWeeklySpendingData(transactions);
+  const mode = useThemeStore((s) => s.mode);
+  
+  // Dummy 6-month or 6-category data matching Figma layout lengths
+  const data = [
+    { label: 'Nov', amount: 80 },
+    { label: 'Dec', amount: 150 },
+    { label: 'Jan', amount: 60 },
+    { label: 'Feb', amount: 120 },
+    { label: 'Mar', amount: 200 },
+    { label: 'Apr', amount: 140 },
+  ];
 
-  const chartWidth = 300;
+  // Adjust dimensions to fit nicely within screen padding
+  const chartWidth = 320;
   const chartHeight = 150;
-  const barWidth = 28;
-  const gap = (chartWidth - barWidth * 7) / 8;
+  const barWidth = 20;
+  const gap = (chartWidth - barWidth * data.length) / (data.length - 1);
   const maxAmount = Math.max(...data.map((d) => d.amount), 1);
 
   return (
     <View style={styles.container}>
-      <Text style={[typography.body, { color: colors.textSecondary, fontWeight: '600', marginBottom: spacing.md }]}>
-        Current margin: April Spendings
-      </Text>
       <Svg width={chartWidth} height={chartHeight + 30} viewBox={`0 0 ${chartWidth} ${chartHeight + 30}`}>
+        <Defs>
+          <LinearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={colors.accent} stopOpacity="1" />
+            <Stop offset="1" stopColor={colors.teal} stopOpacity="1" />
+          </LinearGradient>
+        </Defs>
+
+        {/* Optional grid lines */}
+        {[0, 1, 2, 3].map((i) => {
+          const y = (chartHeight / 3) * i;
+          return (
+            <Line key={i} x1={0} y1={y} x2={chartWidth} y2={y} stroke={mode === 'dark' ? '#333' : '#B0B0C0'} strokeWidth={1} strokeDasharray="4 4" />
+          );
+        })}
+
         {data.map((d, i) => {
-          const x = gap + i * (barWidth + gap);
-          const barColor = i === new Date().getDay() ? colors.accent : colors.border;
+          const x = i * (barWidth + gap);
           return (
             <React.Fragment key={d.label}>
               <BarItem
@@ -90,8 +88,9 @@ export default function SpendingChart() {
                 maxHeight={chartHeight}
                 amount={d.amount}
                 maxAmount={maxAmount}
-                color={barColor}
                 delay={i * 100}
+                gradientId="barGradient"
+                trackColor={colors.cardAlt === colors.border ? colors.border : mode === 'dark' ? '#262626' : colors.cardAlt}
               />
               <SvgText
                 x={x + barWidth / 2}
@@ -115,6 +114,7 @@ export default function SpendingChart() {
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.md,
+    marginTop: spacing.md,
   },
 });

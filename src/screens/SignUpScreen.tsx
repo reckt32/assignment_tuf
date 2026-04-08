@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from 'react-native';
 import { useThemeStore } from '../store/useThemeStore';
+import ThemeToggle from '../components/ThemeToggle';
 import { useAuthStore } from '../store/useAuthStore';
 import FormInput from '../components/FormInput';
 import AnimatedButton from '../components/AnimatedButton';
@@ -43,6 +44,9 @@ export default function SignUpScreen({ navigation }: SignUpScreenProps) {
         start={{ x: 0.5, y: 0.5 }}
         end={{ x: -0.25, y: 0.25 }}
       >
+        <View style={styles.themeToggleContainer}>
+          <ThemeToggle />
+        </View>
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -130,9 +134,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     borderWidth: borders.thin,
     padding: 24,
-    paddingTop: 32,
-    paddingBottom: 32,
-    paddingHorizontal: 24,
   },
   cardHeader: {
     marginBottom: 24,
@@ -167,5 +168,11 @@ const styles = StyleSheet.create({
     fontSize: 12, 
     marginBottom: spacing.md, 
     textAlign: 'center' 
+  },
+  themeToggleContainer: {
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 50 : 20,
+    right: 20,
+    zIndex: 10,
   },
 });

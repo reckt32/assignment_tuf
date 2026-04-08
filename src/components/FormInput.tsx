@@ -41,7 +41,7 @@ export default function FormInput({ label, error, isPassword, ...props }: FormIn
 }
 
 const styles = StyleSheet.create({
-  container: { marginBottom: spacing.sm },
+  container: { marginBottom: spacing.md },
   label: { marginBottom: spacing.sm },
   inputWrapper: {
     height: 36,

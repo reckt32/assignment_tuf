@@ -1,0 +1,1016 @@
+{
+    "$comment": "This is structural design data exported by the Figma Raw plugin. It is formatted to help LLMs (Large Language Models) understand design structures and components from Figma designs.",
+    "name": "Container",
+    "type": "FRAME",
+    "width": 398.31121826171875,
+    "height": 590.9751586914062,
+    "layoutMode": "VERTICAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "MIN",
+    "itemSpacing": 31.994735717773438,
+    "strokeWeight": 1,
+    "strokeAlign": "INSIDE",
+    "strokeCap": "NONE",
+    "strokeJoin": "MITER",
+    "children": [
+        {
+            "name": "Container",
+            "type": "FRAME",
+            "width": 398.31121826171875,
+            "height": 143.9845733642578,
+            "layoutMode": "NONE",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "FIXED",
+            "primaryAxisAlignItems": "MIN",
+            "counterAxisAlignItems": "MIN",
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "children": [
+                {
+                    "name": "Container",
+                    "type": "FRAME",
+                    "width": 63.997745513916016,
+                    "height": 63.997745513916016,
+                    "cornerRadius": 16,
+                    "layoutMode": "HORIZONTAL",
+                    "primaryAxisSizingMode": "FIXED",
+                    "counterAxisSizingMode": "FIXED",
+                    "primaryAxisAlignItems": "CENTER",
+                    "counterAxisAlignItems": "CENTER",
+                    "paddingRight": 0.0000019073486328125,
+                    "fills": [
+                        {
+                            "type": "SOLID",
+                            "opacity": 1,
+                            "color": {
+                                "r": 0.9803921580314636,
+                                "g": 0.9803921580314636,
+                                "b": 0.9803921580314636,
+                                "a": 1,
+                                "hex": "#fafafa"
+                            }
+                        }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "strokeCap": "NONE",
+                    "strokeJoin": "MITER",
+                    "children": [
+                        {
+                            "name": "Text",
+                            "type": "FRAME",
+                            "width": 23.424715042114258,
+                            "height": 31.994731903076172,
+                            "layoutMode": "NONE",
+                            "primaryAxisSizingMode": "AUTO",
+                            "counterAxisSizingMode": "FIXED",
+                            "primaryAxisAlignItems": "MIN",
+                            "counterAxisAlignItems": "MIN",
+                            "strokeWeight": 1,
+                            "strokeAlign": "INSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "children": [
+                                {
+                                    "name": "P",
+                                    "type": "TEXT",
+                                    "width": 16,
+                                    "height": 32,
+                                    "fills": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 0.09052740782499313,
+                                                "g": 0.09052740782499313,
+                                                "b": 0.09052740782499313,
+                                                "a": 1,
+                                                "hex": "#171717"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "OUTSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "characters": "P",
+                                    "fontSize": 24,
+                                    "fontName": {
+                                        "family": "Inter",
+                                        "style": "Bold"
+                                    },
+                                    "fontWeight": 700,
+                                    "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": 0.0703125
+                                    },
+                                    "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 32
+                                    },
+                                    "textAlignHorizontal": "CENTER",
+                                    "textAlignVertical": "TOP",
+                                    "textAutoResize": "WIDTH_AND_HEIGHT",
+                                    "textCase": "ORIGINAL",
+                                    "textDecoration": "NONE"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Heading 1",
+                    "type": "FRAME",
+                    "width": 398.31121826171875,
+                    "height": 31.994731903076172,
+                    "layoutMode": "NONE",
+                    "primaryAxisSizingMode": "AUTO",
+                    "counterAxisSizingMode": "FIXED",
+                    "primaryAxisAlignItems": "MIN",
+                    "counterAxisAlignItems": "MIN",
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "strokeCap": "NONE",
+                    "strokeJoin": "MITER",
+                    "children": [
+                        {
+                            "name": "Welcome to PayU",
+                            "type": "TEXT",
+                            "width": 206,
+                            "height": 32,
+                            "fills": [
+                                {
+                                    "type": "SOLID",
+                                    "opacity": 1,
+                                    "color": {
+                                        "r": 0.9803921580314636,
+                                        "g": 0.9803921580314636,
+                                        "b": 0.9803921580314636,
+                                        "a": 1,
+                                        "hex": "#fafafa"
+                                    }
+                                }
+                            ],
+                            "strokeWeight": 1,
+                            "strokeAlign": "OUTSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "characters": "Welcome to PayU",
+                            "fontSize": 24,
+                            "fontName": {
+                                "family": "Inter",
+                                "style": "Bold"
+                            },
+                            "fontWeight": 700,
+                            "letterSpacing": {
+                                "unit": "PIXELS",
+                                "value": 0.0703125
+                            },
+                            "lineHeight": {
+                                "unit": "PIXELS",
+                                "value": 32
+                            },
+                            "textAlignHorizontal": "CENTER",
+                            "textAlignVertical": "TOP",
+                            "textAutoResize": "NONE",
+                            "textCase": "ORIGINAL",
+                            "textDecoration": "NONE"
+                        }
+                    ]
+                },
+                {
+                    "name": "Paragraph",
+                    "type": "FRAME",
+                    "width": 398.31121826171875,
+                    "height": 23.996049880981445,
+                    "layoutMode": "NONE",
+                    "primaryAxisSizingMode": "AUTO",
+                    "counterAxisSizingMode": "FIXED",
+                    "primaryAxisAlignItems": "MIN",
+                    "counterAxisAlignItems": "MIN",
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "strokeCap": "NONE",
+                    "strokeJoin": "MITER",
+                    "children": [
+                        {
+                            "name": "Send money globally with the real exchange rate",
+                            "type": "TEXT",
+                            "width": 354,
+                            "height": 24,
+                            "fills": [
+                                {
+                                    "type": "SOLID",
+                                    "opacity": 1,
+                                    "color": {
+                                        "r": 0.6301631927490234,
+                                        "g": 0.6301631927490234,
+                                        "b": 0.6301631927490234,
+                                        "a": 1,
+                                        "hex": "#a1a1a1"
+                                    }
+                                }
+                            ],
+                            "strokeWeight": 1,
+                            "strokeAlign": "OUTSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "characters": "Send money globally with the real exchange rate",
+                            "fontSize": 16,
+                            "fontName": {
+                                "family": "Inter",
+                                "style": "Regular"
+                            },
+                            "fontWeight": 400,
+                            "letterSpacing": {
+                                "unit": "PIXELS",
+                                "value": -0.3125
+                            },
+                            "lineHeight": {
+                                "unit": "PIXELS",
+                                "value": 24
+                            },
+                            "textAlignHorizontal": "CENTER",
+                            "textAlignVertical": "TOP",
+                            "textAutoResize": "WIDTH_AND_HEIGHT",
+                            "textCase": "ORIGINAL",
+                            "textDecoration": "NONE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Card",
+            "type": "FRAME",
+            "width": 398.31121826171875,
+            "height": 414.995849609375,
+            "cornerRadius": 14,
+            "layoutMode": "NONE",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "FIXED",
+            "primaryAxisAlignItems": "MIN",
+            "counterAxisAlignItems": "MIN",
+            "paddingLeft": 0.529932975769043,
+            "paddingRight": 0.529932975769043,
+            "paddingTop": 0.529932975769043,
+            "paddingBottom": 0.529932975769043,
+            "fills": [
+                {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                        "r": 0.09052740782499313,
+                        "g": 0.09052740782499313,
+                        "b": 0.09052740782499313,
+                        "a": 1,
+                        "hex": "#171717"
+                    }
+                }
+            ],
+            "strokes": [
+                {
+                    "type": "SOLID",
+                    "opacity": 1,
+                    "color": {
+                        "r": 0.149382084608078,
+                        "g": 0.149382084608078,
+                        "b": 0.149382084608078,
+                        "a": 1,
+                        "hex": "#262626"
+                    }
+                }
+            ],
+            "strokeWeight": 0.529932975769043,
+            "strokeAlign": "INSIDE",
+            "strokeCap": "NONE",
+            "strokeJoin": "MITER",
+            "children": [
+                {
+                    "name": "CardHeader",
+                    "type": "FRAME",
+                    "width": 397.2513732910156,
+                    "height": 85.98170471191406,
+                    "layoutMode": "NONE",
+                    "primaryAxisSizingMode": "AUTO",
+                    "counterAxisSizingMode": "FIXED",
+                    "primaryAxisAlignItems": "MIN",
+                    "counterAxisAlignItems": "MIN",
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "strokeCap": "NONE",
+                    "strokeJoin": "MITER",
+                    "children": [
+                        {
+                            "name": "CardTitle",
+                            "type": "FRAME",
+                            "width": 349.25927734375,
+                            "height": 27.995389938354492,
+                            "layoutMode": "NONE",
+                            "primaryAxisSizingMode": "AUTO",
+                            "counterAxisSizingMode": "FIXED",
+                            "primaryAxisAlignItems": "MIN",
+                            "counterAxisAlignItems": "MIN",
+                            "strokeWeight": 1,
+                            "strokeAlign": "INSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "children": [
+                                {
+                                    "name": "Get started",
+                                    "type": "TEXT",
+                                    "width": 105,
+                                    "height": 28,
+                                    "fills": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 0.9803921580314636,
+                                                "g": 0.9803921580314636,
+                                                "b": 0.9803921580314636,
+                                                "a": 1,
+                                                "hex": "#fafafa"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "OUTSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "characters": "Get started",
+                                    "fontSize": 20,
+                                    "fontName": {
+                                        "family": "Inter",
+                                        "style": "Medium"
+                                    },
+                                    "fontWeight": 500,
+                                    "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.44921875
+                                    },
+                                    "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 28
+                                    },
+                                    "textAlignHorizontal": "LEFT",
+                                    "textAlignVertical": "TOP",
+                                    "textAutoResize": "WIDTH_AND_HEIGHT",
+                                    "textCase": "ORIGINAL",
+                                    "textDecoration": "NONE"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "CardDescription",
+                            "type": "FRAME",
+                            "width": 349.25927734375,
+                            "height": 23.996049880981445,
+                            "layoutMode": "NONE",
+                            "primaryAxisSizingMode": "AUTO",
+                            "counterAxisSizingMode": "FIXED",
+                            "primaryAxisAlignItems": "MIN",
+                            "counterAxisAlignItems": "MIN",
+                            "strokeWeight": 1,
+                            "strokeAlign": "INSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "children": [
+                                {
+                                    "name": "Sign in to your account or create a new one",
+                                    "type": "TEXT",
+                                    "width": 316,
+                                    "height": 24,
+                                    "fills": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 0.6301631927490234,
+                                                "g": 0.6301631927490234,
+                                                "b": 0.6301631927490234,
+                                                "a": 1,
+                                                "hex": "#a1a1a1"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "OUTSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "characters": "Sign in to your account or create a new one",
+                                    "fontSize": 16,
+                                    "fontName": {
+                                        "family": "Inter",
+                                        "style": "Regular"
+                                    },
+                                    "fontWeight": 400,
+                                    "letterSpacing": {
+                                        "unit": "PIXELS",
+                                        "value": -0.3125
+                                    },
+                                    "lineHeight": {
+                                        "unit": "PIXELS",
+                                        "value": 24
+                                    },
+                                    "textAlignHorizontal": "LEFT",
+                                    "textAlignVertical": "TOP",
+                                    "textAutoResize": "WIDTH_AND_HEIGHT",
+                                    "textCase": "ORIGINAL",
+                                    "textDecoration": "NONE"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Primitive.div",
+                    "type": "FRAME",
+                    "width": 349.25927734375,
+                    "height": 279.9621887207031,
+                    "layoutMode": "VERTICAL",
+                    "primaryAxisSizingMode": "FIXED",
+                    "counterAxisSizingMode": "FIXED",
+                    "primaryAxisAlignItems": "MIN",
+                    "counterAxisAlignItems": "MIN",
+                    "paddingBottom": -0.0000152587890625,
+                    "itemSpacing": 23.996070861816406,
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "strokeCap": "NONE",
+                    "strokeJoin": "MITER",
+                    "children": [
+                        {
+                            "name": "Tab List",
+                            "type": "FRAME",
+                            "width": 349.25927734375,
+                            "height": 35.99407196044922,
+                            "cornerRadius": 14,
+                            "layoutMode": "NONE",
+                            "primaryAxisSizingMode": "AUTO",
+                            "counterAxisSizingMode": "FIXED",
+                            "primaryAxisAlignItems": "MIN",
+                            "counterAxisAlignItems": "MIN",
+                            "fills": [
+                                {
+                                    "type": "SOLID",
+                                    "opacity": 1,
+                                    "color": {
+                                        "r": 0.149382084608078,
+                                        "g": 0.149382084608078,
+                                        "b": 0.149382084608078,
+                                        "a": 1,
+                                        "hex": "#262626"
+                                    }
+                                }
+                            ],
+                            "strokeWeight": 1,
+                            "strokeAlign": "INSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "children": [
+                                {
+                                    "name": "Primitive.button",
+                                    "type": "FRAME",
+                                    "width": 171.6322021484375,
+                                    "height": 28.997295379638672,
+                                    "cornerRadius": 14,
+                                    "layoutMode": "HORIZONTAL",
+                                    "primaryAxisSizingMode": "FIXED",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "CENTER",
+                                    "counterAxisAlignItems": "CENTER",
+                                    "paddingLeft": 8,
+                                    "paddingRight": 8,
+                                    "paddingTop": 4,
+                                    "paddingBottom": 4,
+                                    "itemSpacing": 6,
+                                    "fills": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 1,
+                                                "g": 1,
+                                                "b": 1,
+                                                "a": 1,
+                                                "hex": "#ffffff"
+                                            }
+                                        }
+                                    ],
+                                    "strokes": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 0.149382084608078,
+                                                "g": 0.149382084608078,
+                                                "b": 0.149382084608078,
+                                                "a": 1,
+                                                "hex": "#262626"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 0.529932975769043,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Sign In",
+                                            "type": "TEXT",
+                                            "width": 45,
+                                            "height": 20,
+                                            "fills": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 1,
+                                                    "color": {
+                                                        "r": 0.09052740782499313,
+                                                        "g": 0.09052740782499313,
+                                                        "b": 0.09052740782499313,
+                                                        "a": 1,
+                                                        "hex": "#171717"
+                                                    }
+                                                }
+                                            ],
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "OUTSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER",
+                                            "characters": "Sign In",
+                                            "fontSize": 14,
+                                            "fontName": {
+                                                "family": "Inter",
+                                                "style": "Medium"
+                                            },
+                                            "fontWeight": 500,
+                                            "letterSpacing": {
+                                                "unit": "PIXELS",
+                                                "value": -0.150390625
+                                            },
+                                            "lineHeight": {
+                                                "unit": "PIXELS",
+                                                "value": 20
+                                            },
+                                            "textAlignHorizontal": "LEFT",
+                                            "textAlignVertical": "TOP",
+                                            "textAutoResize": "WIDTH_AND_HEIGHT",
+                                            "textCase": "ORIGINAL",
+                                            "textDecoration": "NONE"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Primitive.button",
+                                    "type": "FRAME",
+                                    "width": 171.6322021484375,
+                                    "height": 28.997295379638672,
+                                    "cornerRadius": 14,
+                                    "layoutMode": "HORIZONTAL",
+                                    "primaryAxisSizingMode": "FIXED",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "CENTER",
+                                    "counterAxisAlignItems": "CENTER",
+                                    "paddingLeft": 8,
+                                    "paddingRight": 8,
+                                    "paddingTop": 4,
+                                    "paddingBottom": 4,
+                                    "itemSpacing": 6,
+                                    "strokes": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 0,
+                                            "color": {
+                                                "r": 0,
+                                                "g": 0,
+                                                "b": 0,
+                                                "a": 0,
+                                                "hex": "#00000000"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 0.529932975769043,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Sign Up",
+                                            "type": "TEXT",
+                                            "width": 52,
+                                            "height": 20,
+                                            "fills": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 1,
+                                                    "color": {
+                                                        "r": 0.6301631927490234,
+                                                        "g": 0.6301631927490234,
+                                                        "b": 0.6301631927490234,
+                                                        "a": 1,
+                                                        "hex": "#a1a1a1"
+                                                    }
+                                                }
+                                            ],
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "OUTSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER",
+                                            "characters": "Sign Up",
+                                            "fontSize": 14,
+                                            "fontName": {
+                                                "family": "Inter",
+                                                "style": "Medium"
+                                            },
+                                            "fontWeight": 500,
+                                            "letterSpacing": {
+                                                "unit": "PIXELS",
+                                                "value": -0.150390625
+                                            },
+                                            "lineHeight": {
+                                                "unit": "PIXELS",
+                                                "value": 20
+                                            },
+                                            "textAlignHorizontal": "LEFT",
+                                            "textAlignVertical": "TOP",
+                                            "textAutoResize": "WIDTH_AND_HEIGHT",
+                                            "textCase": "ORIGINAL",
+                                            "textDecoration": "NONE"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Tab Panel",
+                            "type": "FRAME",
+                            "width": 349.25927734375,
+                            "height": 219.97206115722656,
+                            "layoutMode": "NONE",
+                            "primaryAxisSizingMode": "AUTO",
+                            "counterAxisSizingMode": "FIXED",
+                            "primaryAxisAlignItems": "MIN",
+                            "counterAxisAlignItems": "MIN",
+                            "strokeWeight": 1,
+                            "strokeAlign": "INSIDE",
+                            "strokeCap": "NONE",
+                            "strokeJoin": "MITER",
+                            "children": [
+                                {
+                                    "name": "AuthScreen",
+                                    "type": "FRAME",
+                                    "width": 349.25927734375,
+                                    "height": 57.994590759277344,
+                                    "layoutMode": "VERTICAL",
+                                    "primaryAxisSizingMode": "FIXED",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "MIN",
+                                    "counterAxisAlignItems": "MIN",
+                                    "itemSpacing": 12,
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Primitive.label",
+                                            "type": "FRAME",
+                                            "width": 349.25927734375,
+                                            "height": 14.001835823059082,
+                                            "layoutMode": "HORIZONTAL",
+                                            "primaryAxisSizingMode": "FIXED",
+                                            "counterAxisSizingMode": "FIXED",
+                                            "primaryAxisAlignItems": "MIN",
+                                            "counterAxisAlignItems": "CENTER",
+                                            "itemSpacing": 8,
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "INSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER"
+                                        },
+                                        {
+                                            "name": "Input",
+                                            "type": "FRAME",
+                                            "width": 349.25927734375,
+                                            "height": 35.99407196044922,
+                                            "cornerRadius": 8,
+                                            "layoutMode": "HORIZONTAL",
+                                            "primaryAxisSizingMode": "FIXED",
+                                            "counterAxisSizingMode": "FIXED",
+                                            "primaryAxisAlignItems": "MIN",
+                                            "counterAxisAlignItems": "CENTER",
+                                            "paddingLeft": 12,
+                                            "paddingRight": 12,
+                                            "paddingTop": 4,
+                                            "paddingBottom": 4,
+                                            "fills": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 0.30000001192092896,
+                                                    "color": {
+                                                        "r": 0.14901961386203766,
+                                                        "g": 0.14901961386203766,
+                                                        "b": 0.14901961386203766,
+                                                        "a": 0.30000001192092896,
+                                                        "hex": "#2626264d"
+                                                    }
+                                                }
+                                            ],
+                                            "strokes": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 1,
+                                                    "color": {
+                                                        "r": 0.149382084608078,
+                                                        "g": 0.149382084608078,
+                                                        "b": 0.149382084608078,
+                                                        "a": 1,
+                                                        "hex": "#262626"
+                                                    }
+                                                }
+                                            ],
+                                            "strokeWeight": 0.529932975769043,
+                                            "strokeAlign": "INSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "AuthScreen",
+                                    "type": "FRAME",
+                                    "width": 349.25927734375,
+                                    "height": 57.994590759277344,
+                                    "layoutMode": "VERTICAL",
+                                    "primaryAxisSizingMode": "FIXED",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "MIN",
+                                    "counterAxisAlignItems": "MIN",
+                                    "itemSpacing": 12,
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Primitive.label",
+                                            "type": "FRAME",
+                                            "width": 349.25927734375,
+                                            "height": 14.001835823059082,
+                                            "layoutMode": "HORIZONTAL",
+                                            "primaryAxisSizingMode": "FIXED",
+                                            "counterAxisSizingMode": "FIXED",
+                                            "primaryAxisAlignItems": "MIN",
+                                            "counterAxisAlignItems": "CENTER",
+                                            "itemSpacing": 8,
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "INSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER"
+                                        },
+                                        {
+                                            "name": "Container",
+                                            "type": "FRAME",
+                                            "width": 349.25927734375,
+                                            "height": 35.99407196044922,
+                                            "layoutMode": "NONE",
+                                            "primaryAxisSizingMode": "AUTO",
+                                            "counterAxisSizingMode": "FIXED",
+                                            "primaryAxisAlignItems": "MIN",
+                                            "counterAxisAlignItems": "MIN",
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "INSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Button",
+                                    "type": "FRAME",
+                                    "width": 117.92675018310547,
+                                    "height": 19.996707916259766,
+                                    "cornerRadius": 8,
+                                    "layoutMode": "HORIZONTAL",
+                                    "primaryAxisSizingMode": "FIXED",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "CENTER",
+                                    "counterAxisAlignItems": "CENTER",
+                                    "itemSpacing": 8,
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Forgot password?",
+                                            "type": "TEXT",
+                                            "width": 118,
+                                            "height": 20,
+                                            "fills": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 1,
+                                                    "color": {
+                                                        "r": 0.9803921580314636,
+                                                        "g": 0.9803921580314636,
+                                                        "b": 0.9803921580314636,
+                                                        "a": 1,
+                                                        "hex": "#fafafa"
+                                                    }
+                                                }
+                                            ],
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "OUTSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER",
+                                            "characters": "Forgot password?",
+                                            "fontSize": 14,
+                                            "fontName": {
+                                                "family": "Inter",
+                                                "style": "Medium"
+                                            },
+                                            "fontWeight": 500,
+                                            "letterSpacing": {
+                                                "unit": "PIXELS",
+                                                "value": -0.150390625
+                                            },
+                                            "lineHeight": {
+                                                "unit": "PIXELS",
+                                                "value": 20
+                                            },
+                                            "textAlignHorizontal": "LEFT",
+                                            "textAlignVertical": "TOP",
+                                            "textAutoResize": "WIDTH_AND_HEIGHT",
+                                            "textCase": "ORIGINAL",
+                                            "textDecoration": "NONE"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Button",
+                                    "type": "FRAME",
+                                    "width": 349.25927734375,
+                                    "height": 35.99407196044922,
+                                    "cornerRadius": 8,
+                                    "layoutMode": "NONE",
+                                    "primaryAxisSizingMode": "AUTO",
+                                    "counterAxisSizingMode": "FIXED",
+                                    "primaryAxisAlignItems": "MIN",
+                                    "counterAxisAlignItems": "MIN",
+                                    "fills": [
+                                        {
+                                            "type": "SOLID",
+                                            "opacity": 1,
+                                            "color": {
+                                                "r": 0.9803921580314636,
+                                                "g": 0.9803921580314636,
+                                                "b": 0.9803921580314636,
+                                                "a": 1,
+                                                "hex": "#fafafa"
+                                            }
+                                        }
+                                    ],
+                                    "strokeWeight": 1,
+                                    "strokeAlign": "INSIDE",
+                                    "strokeCap": "NONE",
+                                    "strokeJoin": "MITER",
+                                    "children": [
+                                        {
+                                            "name": "Sign In",
+                                            "type": "TEXT",
+                                            "width": 45,
+                                            "height": 20,
+                                            "fills": [
+                                                {
+                                                    "type": "SOLID",
+                                                    "opacity": 1,
+                                                    "color": {
+                                                        "r": 0.09052740782499313,
+                                                        "g": 0.09052740782499313,
+                                                        "b": 0.09052740782499313,
+                                                        "a": 1,
+                                                        "hex": "#171717"
+                                                    }
+                                                }
+                                            ],
+                                            "strokeWeight": 1,
+                                            "strokeAlign": "OUTSIDE",
+                                            "strokeCap": "NONE",
+                                            "strokeJoin": "MITER",
+                                            "characters": "Sign In",
+                                            "fontSize": 14,
+                                            "fontName": {
+                                                "family": "Inter",
+                                                "style": "Medium"
+                                            },
+                                            "fontWeight": 500,
+                                            "letterSpacing": {
+                                                "unit": "PIXELS",
+                                                "value": -0.150390625
+                                            },
+                                            "lineHeight": {
+                                                "unit": "PIXELS",
+                                                "value": 20
+                                            },
+                                            "textAlignHorizontal": "LEFT",
+                                            "textAlignVertical": "TOP",
+                                            "textAutoResize": "WIDTH_AND_HEIGHT",
+                                            "textCase": "ORIGINAL",
+                                            "textDecoration": "NONE"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "textContent": [
+        {
+            "name": "P",
+            "text": "P",
+            "path": "Container/Container/Container/Text/P",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Welcome to PayU",
+            "text": "Welcome to PayU",
+            "path": "Container/Container/Heading 1/Welcome to PayU",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Send money globally with the real exchange rate",
+            "text": "Send money globally with the real exchange rate",
+            "path": "Container/Container/Paragraph/Send money globally with the real exchange rate",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Get started",
+            "text": "Get started",
+            "path": "Container/Card/CardHeader/CardTitle/Get started",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Sign in to your account or create a new one",
+            "text": "Sign in to your account or create a new one",
+            "path": "Container/Card/CardHeader/CardDescription/Sign in to your account or create a new one",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Sign In",
+            "text": "Sign In",
+            "path": "Container/Card/Primitive.div/Tab List/Primitive.button/Sign In",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Sign Up",
+            "text": "Sign Up",
+            "path": "Container/Card/Primitive.div/Tab List/Primitive.button/Sign Up",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Email",
+            "text": "Email",
+            "path": "Container/Card/Primitive.div/Tab Panel/AuthScreen/Primitive.label/Email",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Enter your email",
+            "text": "Enter your email",
+            "path": "Container/Card/Primitive.div/Tab Panel/AuthScreen/Input/Enter your email",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Password",
+            "text": "Password",
+            "path": "Container/Card/Primitive.div/Tab Panel/AuthScreen/Primitive.label/Password",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Enter your password",
+            "text": "Enter your password",
+            "path": "Container/Card/Primitive.div/Tab Panel/AuthScreen/Container/Input/Enter your password",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Forgot password?",
+            "text": "Forgot password?",
+            "path": "Container/Card/Primitive.div/Tab Panel/Button/Forgot password?",
+            "nodeType": "TEXT"
+        },
+        {
+            "name": "Sign In",
+            "text": "Sign In",
+            "path": "Container/Card/Primitive.div/Tab Panel/Button/Sign In",
+            "nodeType": "TEXT"
+        }
+    ]
+}

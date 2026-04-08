@@ -11,8 +11,8 @@ export default function DebitCard() {
     <View style={[styles.container, { borderColor: colors.border, borderWidth: borders.thin }]}>
       <LinearGradient
         colors={['#fed4b4', '#3bb9a1']}
-        start={{ x: 0.71, y: 0.28 }}
-        end={{ x: -0.28, y: 0.28 }}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
         style={styles.gradient}
       />
       <View style={styles.content}>
@@ -37,55 +37,54 @@ export default function DebitCard() {
 
 const styles = StyleSheet.create({
   container: {
-    height: 218,
+    height: 154,
     borderRadius: radius.card,
     overflow: 'hidden',
     position: 'relative',
-    marginHorizontal: spacing.lg,
-    marginVertical: spacing.xl,
+    marginHorizontal: 32, // Increased margin to reduce width
+    marginBottom: spacing.xl,
   },
   gradient: {
     ...StyleSheet.absoluteFillObject,
   },
   content: {
     flex: 1,
-    padding: 24,
+    padding: 20,
     justifyContent: 'space-between',
   },
   topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: 24,
+    height: 20,
   },
   bankName: {
-    color: '#000',
+    color: '#FFF',
     fontWeight: '700',
+    fontSize: 14,
   },
   cardNumber: {
     fontFamily: 'Inter',
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: '600',
-    letterSpacing: 2,
-    color: '#000',
-    marginVertical: spacing.md,
+    letterSpacing: 2.5,
+    color: '#FFF',
   },
   bottomRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: 38,
   },
   label: {
     fontFamily: 'Inter',
-    fontSize: 12,
-    color: 'rgba(0,0,0,0.6)',
+    fontSize: 10,
+    color: 'rgba(255,255,255,0.7)',
     marginBottom: 4,
   },
   value: {
     fontFamily: 'Inter',
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '600',
-    color: '#000',
+    color: '#FFF',
   },
 });
