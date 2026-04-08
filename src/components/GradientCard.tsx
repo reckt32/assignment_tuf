@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, ViewStyle, ColorValue, View } from 'react-native';
-import { LinearGradient, LinearGradientProps } from 'expo-linear-gradient';
+import { StyleSheet, ViewStyle, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useThemeStore } from '../store/useThemeStore';
-import { radius, spacing } from '../constants/theme';
+import { spacing } from '../constants/theme';
 
 interface GradientCardProps {
   children: React.ReactNode;
@@ -23,7 +23,6 @@ export default function GradientCard({ children, style, gradientColors, start, e
         end={end || { x: 1, y: 1 }}
         style={StyleSheet.absoluteFillObject}
       />
-      {/* Simulate Inner Shadow using Border properties on a pseudo-element overlay */}
       <View 
         style={[
           styles.innerShadowOverlay, 

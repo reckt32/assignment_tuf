@@ -5,12 +5,9 @@ export interface User {
   password: string;
 }
 
-export type TransactionType = 'income' | 'expense';
-
 export interface Transaction {
   id: string;
   amount: number;
-  type: TransactionType;
   categoryId: string;
   date: string;
   note: string;
@@ -25,7 +22,6 @@ export interface Category {
 }
 
 export interface MonthlyStats {
-  totalIncome: number;
   totalExpenses: number;
   netBalance: number;
 }

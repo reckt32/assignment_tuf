@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { typography, spacing, radius, borders } from '../constants/theme';
 import { useThemeStore } from '../store/useThemeStore';
 
 export default function DebitCard() {
-  const { colors, mode } = useThemeStore();
+  const { colors } = useThemeStore();
 
   return (
     <View style={[styles.container, { borderColor: colors.border, borderWidth: borders.thin }]}>
@@ -18,6 +19,9 @@ export default function DebitCard() {
       <View style={styles.content}>
         <View style={styles.topRow}>
           <Text style={[typography.body, styles.bankName]}>ADRBank</Text>
+          <View style={styles.actionBadge}>
+            <MaterialCommunityIcons name="cached" size={16} color="#3bb9a1" />
+          </View>
         </View>
         <Text style={styles.cardNumber}>8763 1111 2222 0329</Text>
         <View style={styles.bottomRow}>
@@ -57,6 +61,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     height: 20,
+  },
+  actionBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#FFF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   bankName: {
     color: '#FFF',

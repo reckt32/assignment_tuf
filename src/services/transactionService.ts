@@ -1,14 +1,16 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Transaction } from '../types';
 
-const TRANSACTIONS_KEY = '@payu_transactions';
+function getTransactionsKey(userId: string): string {
+  return `@payu_transactions:${userId}`;
+}
 
-export async function getTransactions(): Promise<Transaction[]> {
-  const data = await AsyncStorage.getItem(TRANSACTIONS_KEY);
+export async function getTransactions(userId: string): Promise<Transaction[]> {
+  const data = await AsyncStorage.getItem(getTransactionsKey(userId));
   if (!data) return [];
   return JSON.parse(data) as Transaction[];
 }
 
-export async function saveTransactions(transactions: Transaction[]): Promise<void> {
-  await AsyncStorage.setItem(TRANSACTIONS_KEY, JSON.stringify(transactions));
+export async function saveTransactions(userId: string, transactions: Transaction[]): Promise<void> {
+  await AsyncStorage.setItem(getTransactionsKey(userId), JSON.stringify(transactions));
 }

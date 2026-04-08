@@ -1,35 +1,37 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useThemeStore } from '../store/useThemeStore';
 import { useTransactionStore } from '../store/useTransactionStore';
 import FormInput from '../components/FormInput';
 import AnimatedButton from '../components/AnimatedButton';
 import CategoryPicker from '../components/CategoryPicker';
-import { validateAmount } from '../utils/validation';
-import { TransactionType } from '../types';
-import { fontSize, spacing, borderRadius } from '../constants/typography';
+import { validateAmount, validateDate } from '../utils/validation';
+import { fontSize, spacing } from '../constants/typography';
 import { AddTransactionScreenProps } from '../navigation/types';
 
 export default function AddTransactionScreen({ navigation }: AddTransactionScreenProps) {
   const colors = useThemeStore((s) => s.colors);
-  const addTransaction = useTransactionStore((s) => s.addTransaction);
-  const [type, setType] = useState<TransactionType>('expense');
+  const { addTransaction, error: saveError, clearError } = useTransactionStore();
   const [amount, setAmount] = useState('');
   const [categoryId, setCategoryId] = useState('food');
   const [note, setNote] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [amountError, setAmountError] = useState<string | null>(null);
+  const [dateError, setDateError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
-    const err = validateAmount(amount);
-    setAmountError(err);
-    if (err) return;
+    const nextAmountError = validateAmount(amount);
+    const nextDateError = validateDate(date);
+    setAmountError(nextAmountError);
+    setDateError(nextDateError);
+    if (nextAmountError || nextDateError) return;
 
+    clearError();
     setLoading(true);
-    await addTransaction(parseFloat(amount), type, categoryId, date, note.trim());
+    const saved = await addTransaction(parseFloat(amount), categoryId, date.trim(), note.trim());
     setLoading(false);
-    navigation.goBack();
+    if (saved) navigation.goBack();
   };
 
   return (
@@ -38,9 +40,8 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+        <Text style={[styles.screenTitle, { color: colors.textSecondary }]}>Add Transaction</Text>
         <Text style={[styles.title, { color: colors.text }]}>Add Transaction</Text>
-
-
 
         <FormInput
           label="Amount"
@@ -58,6 +59,7 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
           placeholder="2025-01-15"
           value={date}
           onChangeText={setDate}
+          error={dateError}
         />
 
         <FormInput
@@ -65,7 +67,10 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
           placeholder="What was this for?"
           value={note}
           onChangeText={setNote}
+          maxLength={120}
         />
+
+        {saveError ? <Text style={[styles.submitError, { color: colors.error }]}>{saveError}</Text> : null}
 
         <AnimatedButton
           variant="solid"
@@ -82,8 +87,7 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   container: { flexGrow: 1, padding: spacing.xl, paddingTop: spacing.xxxl },
+  screenTitle: { fontSize: fontSize.md, marginBottom: spacing.sm },
   title: { fontSize: fontSize.xxl, fontWeight: '700', marginBottom: spacing.xl },
-  typeToggle: { flexDirection: 'row', marginBottom: spacing.xl, gap: spacing.sm },
-  typeBtn: { flex: 1, paddingVertical: spacing.md, borderRadius: borderRadius.full, alignItems: 'center' },
-  typeText: { fontSize: fontSize.lg, fontWeight: '600' },
+  submitError: { fontSize: fontSize.sm, marginTop: spacing.md, textAlign: 'center' },
 });

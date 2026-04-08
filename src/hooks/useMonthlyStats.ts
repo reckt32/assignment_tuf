@@ -9,17 +9,10 @@ export function useMonthlyStats(): MonthlyStats {
     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
   });
 
-  const totalIncome = monthTransactions
-    .filter((t) => t.type === 'income')
-    .reduce((sum, t) => sum + t.amount, 0);
-
-  const totalExpenses = monthTransactions
-    .filter((t) => t.type === 'expense')
-    .reduce((sum, t) => sum + t.amount, 0);
+  const totalExpenses = monthTransactions.reduce((sum, t) => sum + t.amount, 0);
 
   return {
-    totalIncome,
     totalExpenses,
-    netBalance: totalIncome - totalExpenses,
+    netBalance: -totalExpenses,
   };
 }

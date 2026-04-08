@@ -47,8 +47,8 @@ export default function SignInScreen({ navigation }: SignInScreenProps) {
         >
           <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
             <View style={styles.mainContainer}>
+              <Text style={[styles.screenTitle, { color: colors.textSecondary }]}>Sign In</Text>
               
-              {/* Header Group */}
               <View style={styles.headerGroup}>
                 <View style={[styles.logoContainer, { backgroundColor: colors.accent }]}>
                   <Text style={[typography.logo, { color: colors.textInverse }]}>P</Text>
@@ -130,6 +130,11 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 400,
     alignItems: 'center',
+  },
+  screenTitle: {
+    alignSelf: 'flex-start',
+    fontSize: 14,
+    marginBottom: spacing.xl,
   },
   headerGroup: { 
     alignItems: 'center', 

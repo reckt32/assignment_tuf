@@ -24,8 +24,30 @@ export function validateFullName(name: string): string | null {
 }
 
 export function validateAmount(amount: string): string | null {
-  if (!amount.trim()) return 'Amount is required';
-  const num = parseFloat(amount);
-  if (isNaN(num) || num <= 0) return 'Enter a valid positive amount';
+  const normalized = amount.trim();
+  if (!normalized) return 'Amount is required';
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+    return 'Enter a valid amount with up to 2 decimal places';
+  }
+  const num = Number(normalized);
+  if (!Number.isFinite(num) || num <= 0) return 'Enter a valid positive amount';
+  return null;
+}
+
+export function validateDate(date: string): string | null {
+  const normalized = date.trim();
+  if (!normalized) return 'Date is required';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
+    return 'Use YYYY-MM-DD format';
+  }
+
+  const parsed = new Date(`${normalized}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return 'Enter a valid calendar date';
+  if (parsed.toISOString().slice(0, 10) !== normalized) return 'Enter a valid calendar date';
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (parsed > today) return 'Date cannot be in the future';
+
   return null;
 }

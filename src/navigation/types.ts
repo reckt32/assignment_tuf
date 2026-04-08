@@ -15,12 +15,11 @@ export type MainTabParamList = {
 
 export type HomeStackParamList = {
   HomeMain: undefined;
-  AddTransaction: undefined;
 };
 
 export type RootStackParamList = {
-  Auth: NavigatorScreenParams<AuthStackParamList>;
-  Main: NavigatorScreenParams<MainTabParamList>;
+  MainTabs: undefined;
+  AddTransaction: undefined;
 };
 
 export type SignInScreenProps = NativeStackScreenProps<AuthStackParamList, 'SignIn'>;
@@ -28,10 +27,13 @@ export type SignUpScreenProps = NativeStackScreenProps<AuthStackParamList, 'Sign
 
 export type HomeScreenProps = CompositeScreenProps<
   NativeStackScreenProps<HomeStackParamList, 'HomeMain'>,
-  BottomTabScreenProps<MainTabParamList>
+  CompositeScreenProps<
+    BottomTabScreenProps<MainTabParamList, 'Home'>,
+    NativeStackScreenProps<RootStackParamList>
+  >
 >;
 
-export type AddTransactionScreenProps = NativeStackScreenProps<HomeStackParamList, 'AddTransaction'>;
+export type AddTransactionScreenProps = NativeStackScreenProps<RootStackParamList, 'AddTransaction'>;
 
 export type BalancesScreenProps = BottomTabScreenProps<MainTabParamList, 'Balances'>;
 export type ProfileScreenProps = BottomTabScreenProps<MainTabParamList, 'Profile'>;

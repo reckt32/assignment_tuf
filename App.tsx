@@ -19,6 +19,7 @@ export default function App() {
 
   const themeLoaded = useThemeStore((s) => s.isLoaded);
   const authLoaded = useAuthStore((s) => s.isLoaded);
+  const user = useAuthStore((s) => s.user);
   const transLoaded = useTransactionStore((s) => s.isLoaded);
   const catLoaded = useCategoryStore((s) => s.isLoaded);
   const loadTheme = useThemeStore((s) => s.loadTheme);
@@ -31,9 +32,13 @@ export default function App() {
   useEffect(() => {
     loadTheme();
     loadUser();
-    loadTransactions();
     loadCategories();
   }, []);
+
+  useEffect(() => {
+    if (!authLoaded) return;
+    loadTransactions(user?.id ?? null);
+  }, [authLoaded, user?.id, loadTransactions]);
 
   const allLoaded = themeLoaded && authLoaded && transLoaded && catLoaded && fontsLoaded;
 

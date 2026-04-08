@@ -17,20 +17,32 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   isLoaded: false,
 
   loadTheme: async () => {
-    const mode = await themeService.getTheme();
-    set({
-      mode,
-      colors: mode === 'dark' ? darkColors : lightColors,
-      isLoaded: true,
-    });
+    try {
+      const mode = await themeService.getTheme();
+      set({
+        mode,
+        colors: mode === 'dark' ? darkColors : lightColors,
+        isLoaded: true,
+      });
+    } catch (error) {
+      set({
+        mode: 'dark',
+        colors: darkColors,
+        isLoaded: true,
+      });
+    }
   },
 
   toggleTheme: async () => {
     const newMode = get().mode === 'dark' ? 'light' : 'dark';
-    await themeService.saveTheme(newMode);
-    set({
-      mode: newMode,
-      colors: newMode === 'dark' ? darkColors : lightColors,
-    });
+    try {
+      await themeService.saveTheme(newMode);
+      set({
+        mode: newMode,
+        colors: newMode === 'dark' ? darkColors : lightColors,
+      });
+    } catch (error) {
+      // Keep the current theme if persistence fails.
+    }
   },
 }));

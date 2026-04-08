@@ -5,10 +5,10 @@ A React Native (Expo) Finance Manager app with a dark-themed fintech aesthetic.
 ## Features
 
 - **Sign In / Sign Up** with inline form validation and persistent sessions
-- **Home** -- greeting, gradient card display, monthly stats (income/expenses/net), weekly/monthly expense toggle, swipe-to-delete transactions
+- **Home** -- greeting, gradient card display, monthly expense stats, weekly/monthly expense toggle, swipe-to-delete transactions
 - **Balances** -- animated SVG credit score gauge, available currencies, weekly spending bar chart
 - **Profile** -- preview/edit tabs, update name/email/password, sign out
-- **Add Transaction** -- income/expense toggle, amount validation, category picker with custom category support, date and note fields
+- **Add Transaction** -- expense amount validation, category picker with custom category support, date and note fields
 - **Dark/Light mode** toggle, persisted across restarts
 - **Micro-animations** -- button press spring feedback, staggered list item entry, animated gauge arc, animated bar chart
 - **Service layer** -- all AsyncStorage calls abstracted behind `services/` so swapping to a REST API requires changing only service files
@@ -60,10 +60,18 @@ npx expo start --ios
 npx expo start --web
 ```
 
+## Screenshots
+
+![Home](qa/reference/Screenshot%20from%202026-04-08%2020-40-48.png)
+![Balances](qa/reference/Screenshot%20from%202026-04-08%2020-40-41.png)
+![Profile](qa/reference/Screenshot%20from%202026-04-08%2020-40-55.png)
+![Sign In](qa/reference/Screenshot%20from%202026-04-08%2020-40-09.png)
+![Sign Up](qa/reference/Screenshot%20from%202026-04-08%2020-40-35.png)
+
 ## Known Limitations
 
 - No backend -- all data is local via AsyncStorage
 - Credit score and card details are mock/static data
 - Date input is a plain text field (no date picker component)
 - "Forgot password" link is visual only (no password recovery flow)
-- Currency switch toggles on Balances screen are visual only
+- Currency enable controls on Balances screen are visual only

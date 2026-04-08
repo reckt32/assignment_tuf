@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Modal 
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useThemeStore } from '../store/useThemeStore';
 import { useCategoryStore } from '../store/useCategoryStore';
-import { Category } from '../types';
 import { fontSize, spacing, borderRadius } from '../constants/typography';
 
 interface CategoryPickerProps {
@@ -13,16 +12,30 @@ interface CategoryPickerProps {
 
 export default function CategoryPicker({ selectedId, onSelect }: CategoryPickerProps) {
   const colors = useThemeStore((s) => s.colors);
-  const { categories, addCategory } = useCategoryStore();
+  const { categories, addCategory, error, clearError } = useCategoryStore();
   const [showModal, setShowModal] = React.useState(false);
   const [newName, setNewName] = React.useState('');
+  const [nameError, setNameError] = React.useState<string | null>(null);
 
   const handleAddCustom = async () => {
-    if (!newName.trim()) return;
+    const trimmed = newName.trim();
+    if (!trimmed) {
+      setNameError('Category name is required');
+      return;
+    }
+    if (categories.some((category) => category.name.toLowerCase() === trimmed.toLowerCase())) {
+      setNameError('A category with this name already exists');
+      return;
+    }
+
     const hue = Math.floor(Math.random() * 360);
-    await addCategory(newName.trim(), 'tag', `hsl(${hue}, 60%, 55%)`);
-    setNewName('');
-    setShowModal(false);
+    clearError();
+    const added = await addCategory(trimmed, 'tag', `hsl(${hue}, 60%, 55%)`);
+    if (added) {
+      setNewName('');
+      setNameError(null);
+      setShowModal(false);
+    }
   };
 
   return (
@@ -44,14 +57,21 @@ export default function CategoryPicker({ selectedId, onSelect }: CategoryPickerP
               ]}
             >
               <MaterialCommunityIcons name={cat.icon as any} size={16} color={cat.color} />
-              <Text style={[styles.chipText, { color: isSelected ? cat.color : colors.textSecondary }]}>
+              <Text
+                numberOfLines={1}
+                style={[styles.chipText, { color: isSelected ? cat.color : colors.textSecondary }]}
+              >
                 {cat.name}
               </Text>
             </TouchableOpacity>
           );
         })}
         <TouchableOpacity
-          onPress={() => setShowModal(true)}
+          onPress={() => {
+            clearError();
+            setNameError(null);
+            setShowModal(true);
+          }}
           style={[styles.chip, { backgroundColor: colors.inputBg, borderColor: colors.border, borderStyle: 'dashed' }]}
         >
           <MaterialCommunityIcons name="plus" size={16} color={colors.accent} />
@@ -65,13 +85,22 @@ export default function CategoryPicker({ selectedId, onSelect }: CategoryPickerP
             <Text style={[styles.modalTitle, { color: colors.text }]}>New Category</Text>
             <TextInput
               value={newName}
-              onChangeText={setNewName}
+              onChangeText={(value) => {
+                setNewName(value);
+                if (nameError) setNameError(null);
+              }}
               placeholder="Category name"
               placeholderTextColor={colors.textMuted}
               style={[styles.modalInput, { color: colors.text, backgroundColor: colors.inputBg, borderColor: colors.border }]}
+              maxLength={24}
             />
+            {nameError ? <Text style={[styles.errorText, { color: colors.error }]}>{nameError}</Text> : null}
+            {error ? <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text> : null}
             <View style={styles.modalButtons}>
-              <TouchableOpacity onPress={() => setShowModal(false)}>
+              <TouchableOpacity onPress={() => {
+                setShowModal(false);
+                setNameError(null);
+              }}>
                 <Text style={{ color: colors.textMuted, fontSize: fontSize.lg }}>Cancel</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleAddCustom}>
@@ -99,6 +128,7 @@ const styles = StyleSheet.create({
     marginRight: spacing.sm,
   },
   chipText: { fontSize: fontSize.sm, marginLeft: spacing.xs },
+  errorText: { fontSize: fontSize.sm, marginBottom: spacing.md },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

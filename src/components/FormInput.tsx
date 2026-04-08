@@ -19,10 +19,10 @@ export default function FormInput({ label, error, isPassword, ...props }: FormIn
       <Text style={[styles.label, typography.label, { color: colors.textMain }]}>{label}</Text>
       <View style={[styles.inputWrapper, { backgroundColor: colors.inputBg, borderColor: error ? colors.error : colors.border }]}>
         <TextInput
-          style={[styles.input, typography.body, { color: colors.textMuted }]}
+          style={[styles.input, typography.body, { color: colors.textMain }]}
           placeholderTextColor={colors.textSecondary}
           secureTextEntry={isPassword && !showPassword}
-          autoCapitalize="none"
+          autoCapitalize={props.keyboardType === 'email-address' || isPassword ? 'none' : 'sentences'}
           {...props}
         />
         {isPassword && (

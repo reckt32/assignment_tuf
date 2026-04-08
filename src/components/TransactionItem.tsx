@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import Animated, { FadeInDown, SlideOutLeft, useSharedValue, useAnimatedStyle, withTiming, runOnJS } from 'react-native-reanimated';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -8,7 +8,7 @@ import { useThemeStore } from '../store/useThemeStore';
 import { useCategoryStore } from '../store/useCategoryStore';
 import { Transaction } from '../types';
 import { formatCurrency, formatDate } from '../utils/formatters';
-import { typography, spacing, radius, borders } from '../constants/theme';
+import { typography, spacing, borders } from '../constants/theme';
 
 const AnimatedGradient = Animated.createAnimatedComponent(LinearGradient);
 
@@ -46,12 +46,6 @@ export default function TransactionItem({ transaction, index, onDelete }: Transa
     transform: [{ translateX: translateX.value }],
   }));
 
-  const isExpense = transaction.type === 'expense';
-
-  // Figma gradients: Start with a tint based on expense/income type if needed.
-  const txDate = transaction.date ? new Date(transaction.date) : new Date();
-
-  // Based on Figma Home.json - distinct gradients across categories in dark mode
   let gradientStops = [colors.card, colors.card, colors.card];
   if (mode === 'dark') {
     if (category?.name?.toLowerCase() === 'travel') {
@@ -81,16 +75,24 @@ export default function TransactionItem({ transaction, index, onDelete }: Transa
             />
           </View>
           <View style={styles.info}>
-            <Text style={[typography.body, { color: colors.textMain, fontWeight: '600' }]}>
+            <Text numberOfLines={1} style={[typography.body, { color: colors.textMain, fontWeight: '600' }]}>
               {category?.name || 'Unknown'}
             </Text>
-            <Text style={[typography.label, { color: colors.textSecondary, marginTop: 4 }]}>
+            <Text numberOfLines={1} style={[typography.label, { color: colors.textSecondary, marginTop: 4 }]}>
               {transaction.note || formatDate(transaction.date)}
             </Text>
           </View>
-          <Text style={[typography.body, { color: isExpense ? colors.textMain : colors.success, fontWeight: '700' }]}>
-            {isExpense ? '-' : '+'}{formatCurrency(transaction.amount)}
-          </Text>
+          <MaterialCommunityIcons
+            name="star-outline"
+            size={18}
+            color={colors.textSecondary}
+            style={styles.starIcon}
+          />
+          <View style={[styles.amountPill, { backgroundColor: colors.cardAlt }]}>
+            <Text numberOfLines={1} style={[typography.body, { color: colors.textMain, fontWeight: '700', fontSize: 14 }]}>
+              {formatCurrency(transaction.amount)}
+            </Text>
+          </View>
         </AnimatedGradient>
       </GestureDetector>
     </Animated.View>
@@ -126,5 +128,16 @@ const styles = StyleSheet.create({
   info: {
     flex: 1,
     marginLeft: spacing.md,
+  },
+  starIcon: {
+    marginHorizontal: spacing.md,
+  },
+  amountPill: {
+    minWidth: 78,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

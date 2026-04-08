@@ -53,6 +53,7 @@ export default function SignUpScreen({ navigation }: SignUpScreenProps) {
         >
           <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
             <View style={styles.mainContainer}>
+              <Text style={[styles.screenTitle, { color: colors.textSecondary }]}>Sign Up</Text>
               
               <View style={styles.headerGroup}>
                 <View style={[styles.logoContainer, { backgroundColor: colors.accent }]}>
@@ -117,6 +118,11 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 400,
     alignItems: 'center',
+  },
+  screenTitle: {
+    alignSelf: 'flex-start',
+    fontSize: 14,
+    marginBottom: spacing.xl,
   },
   headerGroup: { 
     alignItems: 'center', 

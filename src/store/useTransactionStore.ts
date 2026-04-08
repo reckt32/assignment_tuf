@@ -1,21 +1,23 @@
 import { create } from 'zustand';
-import { Transaction, TransactionType } from '../types';
+import { Transaction } from '../types';
 import * as transactionService from '../services/transactionService';
 
 interface TransactionState {
   transactions: Transaction[];
+  currentUserId: string | null;
   isLoaded: boolean;
-  loadTransactions: () => Promise<void>;
+  error: string | null;
+  loadTransactions: (userId?: string | null) => Promise<void>;
   addTransaction: (
     amount: number,
-    type: TransactionType,
     categoryId: string,
     date: string,
     note: string
-  ) => Promise<void>;
-  deleteTransaction: (id: string) => Promise<void>;
+  ) => Promise<boolean>;
+  deleteTransaction: (id: string) => Promise<boolean>;
   getWeeklyTransactions: () => Transaction[];
   getMonthlyTransactions: () => Transaction[];
+  clearError: () => void;
 }
 
 function generateId(): string {
@@ -41,31 +43,70 @@ function isThisMonth(dateStr: string): boolean {
 
 export const useTransactionStore = create<TransactionState>((set, get) => ({
   transactions: [],
+  currentUserId: null,
   isLoaded: false,
+  error: null,
 
-  loadTransactions: async () => {
-    const transactions = await transactionService.getTransactions();
-    set({ transactions, isLoaded: true });
+  loadTransactions: async (userId) => {
+    if (!userId) {
+      set({ transactions: [], currentUserId: null, error: null, isLoaded: true });
+      return;
+    }
+
+    try {
+      const transactions = await transactionService.getTransactions(userId);
+      set({ transactions, currentUserId: userId, error: null, isLoaded: true });
+    } catch (error) {
+      set({
+        transactions: [],
+        currentUserId: userId,
+        error: 'Unable to load your transactions right now.',
+        isLoaded: true,
+      });
+    }
   },
 
-  addTransaction: async (amount, type, categoryId, date, note) => {
+  addTransaction: async (amount, categoryId, date, note) => {
+    const currentUserId = get().currentUserId;
+    if (!currentUserId) {
+      set({ error: 'You need to be signed in to save a transaction.' });
+      return false;
+    }
+
     const newTransaction: Transaction = {
       id: generateId(),
       amount,
-      type,
       categoryId,
       date,
       note,
     };
     const updated = [newTransaction, ...get().transactions];
-    await transactionService.saveTransactions(updated);
-    set({ transactions: updated });
+    try {
+      await transactionService.saveTransactions(currentUserId, updated);
+      set({ transactions: updated, error: null });
+      return true;
+    } catch (error) {
+      set({ error: 'Unable to save this transaction. Please try again.' });
+      return false;
+    }
   },
 
   deleteTransaction: async (id) => {
+    const currentUserId = get().currentUserId;
+    if (!currentUserId) {
+      set({ error: 'You need to be signed in to delete a transaction.' });
+      return false;
+    }
+
     const updated = get().transactions.filter((t) => t.id !== id);
-    await transactionService.saveTransactions(updated);
-    set({ transactions: updated });
+    try {
+      await transactionService.saveTransactions(currentUserId, updated);
+      set({ transactions: updated, error: null });
+      return true;
+    } catch (error) {
+      set({ error: 'Unable to delete this transaction. Please try again.' });
+      return false;
+    }
   },
 
   getWeeklyTransactions: () => {
@@ -75,4 +116,6 @@ export const useTransactionStore = create<TransactionState>((set, get) => ({
   getMonthlyTransactions: () => {
     return get().transactions.filter((t) => isThisMonth(t.date));
   },
+
+  clearError: () => set({ error: null }),
 }));

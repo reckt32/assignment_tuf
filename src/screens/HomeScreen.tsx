@@ -1,44 +1,27 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useThemeStore } from '../store/useThemeStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { useTransactionStore } from '../store/useTransactionStore';
-import { useMonthlyStats } from '../hooks/useMonthlyStats';
+import EmptyState from '../components/EmptyState';
 import TransactionItem from '../components/TransactionItem';
-import ThemeToggle from '../components/ThemeToggle';
 import DebitCard from '../components/DebitCard';
-import { typography, spacing, radius, borders } from '../constants/theme';
+import AppHeader from '../components/AppHeader';
+import { typography, spacing } from '../constants/theme';
 import { HomeScreenProps } from '../navigation/types';
 
-export default function HomeScreen({ navigation }: HomeScreenProps) {
+export default function HomeScreen({}: HomeScreenProps) {
   const { colors, mode } = useThemeStore();
   const user = useAuthStore((s) => s.user);
-  const { transactions, deleteTransaction, getWeeklyTransactions, getMonthlyTransactions } = useTransactionStore();
+  const { deleteTransaction, getWeeklyTransactions, getMonthlyTransactions } = useTransactionStore();
   const [period, setPeriod] = useState<'weekly' | 'monthly'>('weekly');
 
   const displayedTransactions = period === 'weekly' ? getWeeklyTransactions() : getMonthlyTransactions();
 
   const renderHeader = () => (
     <View style={styles.headerContainer}>
-      <View style={[styles.topBar, mode === 'light' && { backgroundColor: colors.background }]}>
-        <View style={styles.topBarLeft}>
-          <View style={[styles.miniLogo, { backgroundColor: colors.accent }]}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: colors.textInverse }}>P</Text>
-          </View>
-          <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>PayU</Text>
-        </View>
-        <View style={styles.topBarRight}>
-          <ThemeToggle />
-          <View style={styles.bellBtn}>
-            <MaterialCommunityIcons name="bell-outline" size={24} color={colors.textMain} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>2</Text>
-            </View>
-          </View>
-        </View>
-      </View>
+      <AppHeader screenTitle="Home" />
 
       <View style={styles.greetingBlock}>
         <Text style={[typography.h1, { fontSize: 20, fontWeight: '600', color: colors.textMain, letterSpacing: -0.45 }]}>
@@ -96,6 +79,15 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
           </View>
         )}
         ListHeaderComponent={renderHeader}
+        ListEmptyComponent={
+          <View style={{ paddingHorizontal: spacing.lg }}>
+            <EmptyState
+              icon="wallet-outline"
+              title="No expenses yet"
+              message="Add your first expense to start tracking this week's spending."
+            />
+          </View>
+        }
         ListFooterComponent={renderFooter}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
@@ -108,29 +100,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   headerContainer: { paddingBottom: spacing.sm },
   listContent: { paddingBottom: 40 },
-  topBar: { 
-    flexDirection: 'row', 
-    justifyContent: 'space-between', 
-    alignItems: 'center', 
-    paddingHorizontal: spacing.lg, 
-    paddingVertical: spacing.md 
-  },
-  topBarLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  miniLogo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  topBarRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  bellBtn: { position: 'relative' },
-  badge: { 
-    position: 'absolute', 
-    top: -4, 
-    right: -4, 
-    width: 20, 
-    height: 20, 
-    backgroundColor: '#d53436', 
-    borderRadius: 10, 
-    alignItems: 'center', 
-    justifyContent: 'center' 
-  },
-  badgeText: { color: '#FFF', fontSize: 10, fontWeight: '700' },
   greetingBlock: { paddingHorizontal: spacing.lg, marginVertical: spacing.md, paddingBottom: spacing.md },
   expensesContainer: {
     paddingHorizontal: spacing.lg,

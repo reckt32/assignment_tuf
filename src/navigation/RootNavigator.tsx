@@ -4,6 +4,7 @@ import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useThemeStore } from '../store/useThemeStore';
 import { useAuthStore } from '../store/useAuthStore';
 import SignInScreen from '../screens/SignInScreen';
@@ -12,12 +13,13 @@ import HomeScreen from '../screens/HomeScreen';
 import AddTransactionScreen from '../screens/AddTransactionScreen';
 import BalancesScreen from '../screens/BalancesScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import { AuthStackParamList, MainTabParamList, HomeStackParamList } from './types';
+import { AuthStackParamList, MainTabParamList, HomeStackParamList, RootStackParamList } from './types';
 import { borders } from '../constants/theme';
 
 const AuthStack = createNativeStackNavigator<AuthStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
+const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 function HomeStackNavigator() {
   const colors = useThemeStore((s) => s.colors);
@@ -30,18 +32,13 @@ function HomeStackNavigator() {
       }}
     >
       <HomeStack.Screen name="HomeMain" component={HomeScreen} />
-      <HomeStack.Screen
-        name="AddTransaction"
-        component={AddTransactionScreen}
-        options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
-      />
     </HomeStack.Navigator>
   );
 }
 
 function MainTabs() {
-  const { colors, mode } = useThemeStore();
-  const navigation = useNavigation<any>();
+  const { colors } = useThemeStore();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   return (
     <View style={{ flex: 1 }}>
@@ -105,7 +102,7 @@ function MainTabs() {
       
       <TouchableOpacity
         style={[styles.fab, { backgroundColor: colors.textMain }]}
-        onPress={() => navigation.navigate('Home', { screen: 'AddTransaction' })}
+        onPress={() => navigation.navigate('AddTransaction')}
       >
         <MaterialCommunityIcons name="plus" size={28} color={colors.textInverse} />
       </TouchableOpacity>
@@ -138,7 +135,14 @@ export default function RootNavigator() {
       }}
     >
       {user ? (
-        <MainTabs />
+        <RootStack.Navigator screenOptions={{ headerShown: false }}>
+          <RootStack.Screen name="MainTabs" component={MainTabs} />
+          <RootStack.Screen
+            name="AddTransaction"
+            component={AddTransactionScreen}
+            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+          />
+        </RootStack.Navigator>
       ) : (
         <AuthStack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
           <AuthStack.Screen name="SignIn" component={SignInScreen} />
