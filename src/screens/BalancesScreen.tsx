@@ -4,7 +4,7 @@ import { useThemeStore } from '../store/useThemeStore';
 import CreditGauge from '../components/CreditGauge';
 import SpendingChart from '../components/SpendingChart';
 import GradientCard from '../components/GradientCard';
-import AppHeader from '../components/AppHeader';
+import ThemeToggle from '../components/ThemeToggle';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { typography, spacing } from '../constants/theme';
 
@@ -20,7 +20,23 @@ export default function BalancesScreen() {
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
-        <AppHeader screenTitle="Balances" />
+        <View style={[styles.topBar, { backgroundColor: colors.overlay, borderBottomColor: colors.border }]}>
+          <View style={styles.topBarLeft}>
+            <View style={[styles.miniLogo, { backgroundColor: colors.accent }]}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.textInverse }}>P</Text>
+            </View>
+            <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>PayU</Text>
+          </View>
+          <View style={styles.topBarRight}>
+            <ThemeToggle />
+            <View style={styles.bellBtn}>
+              <MaterialCommunityIcons name="bell-outline" size={24} color={colors.textMain} />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>2</Text>
+              </View>
+            </View>
+          </View>
+        </View>
 
         {/* Your Balances Heading */}
         <View style={styles.greetingBlock}>
@@ -70,7 +86,7 @@ export default function BalancesScreen() {
         <GradientCard style={styles.gradientCard}>
           <SpendingChart />
           <View style={styles.marginInfo}>
-            <Text style={{ fontFamily: 'Inter-Medium', fontSize: 12, color: colors.textMuted }}>
+            <Text style={[typography.label, { fontSize: 12, lineHeight: 16, color: colors.textMuted }]}>
               Current margin: April Spendings
             </Text>
             <View style={styles.marginAmountRow}>
@@ -89,6 +105,31 @@ export default function BalancesScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { paddingBottom: 140 },
+  topBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    height: 68.5,
+    borderBottomWidth: 1,
+  },
+  topBarLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  miniLogo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  topBarRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  bellBtn: { position: 'relative' },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    width: 20,
+    height: 20,
+    backgroundColor: '#d53436',
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: { color: '#FFF', fontSize: 10, fontWeight: '700' },
   greetingBlock: { paddingHorizontal: spacing.xl, marginTop: spacing.xl, marginBottom: spacing.sm },
   sectionHeader: {
     paddingHorizontal: spacing.xl,

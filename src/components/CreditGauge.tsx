@@ -1,12 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Circle } from 'react-native-svg';
-import Animated, { useSharedValue, useAnimatedProps, withTiming, Easing, useDerivedValue } from 'react-native-reanimated';
 import { useThemeStore } from '../store/useThemeStore';
 import { typography, spacing } from '../constants/theme';
-
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 interface Segment {
   color: string;
@@ -15,14 +11,12 @@ interface Segment {
 
 export default function CreditGauge({ score = 660 }: { score?: number }) {
   const { colors, mode } = useThemeStore();
-  const progress = useSharedValue(0);
-  const scoreProgress = useSharedValue(0);
 
   const size = 260;
-  const strokeWidth = 12; // Slimmer segments
-  const sliderWidth = 20; // Thicker pill slider
+  const strokeWidth = 12;
+  const sliderWidth = 20;
   const center = size / 2;
-  const radius = center - sliderWidth; // Give room for slider
+  const radius = center - sliderWidth;
 
   const capAngle = (strokeWidth / 2) / radius;
   const visualGapAngle = 0.05;
@@ -59,21 +53,7 @@ export default function CreditGauge({ score = 660 }: { score?: number }) {
 
   const totalVisibleSegmentAngle = Math.PI - (segments.length - 1) * visualGapAngle;
 
-  const segmentPaths = segments.map((seg, i) => {
-    const previousVisiblePercent = segments.slice(0, i).reduce((acc, s) => acc + s.percent, 0);
-    const visibleStart = Math.PI + previousVisiblePercent * totalVisibleSegmentAngle + i * visualGapAngle;
-    const pathStart = visibleStart + capAngle;
-    const maxPathAngle = Math.max(0.001, seg.percent * totalVisibleSegmentAngle - 2 * capAngle);
-    return { pathStart, maxPathAngle, percent: seg.percent, previousVisiblePercent };
-  });
-
-  useEffect(() => {
-    progress.value = withTiming(1, { duration: 1200, easing: Easing.out(Easing.cubic) });
-    scoreProgress.value = withTiming(scorePercent, { duration: 1500, easing: Easing.out(Easing.cubic) });
-  }, [scorePercent]);
-
   const describeArc = (startA: number, endA: number, customRadius = radius) => {
-    'worklet';
     const x1 = center + customRadius * Math.cos(startA);
     const y1 = center + customRadius * Math.sin(startA);
     const x2 = center + customRadius * Math.cos(endA);
@@ -82,23 +62,21 @@ export default function CreditGauge({ score = 660 }: { score?: number }) {
     return `M ${x1} ${y1} A ${customRadius} ${customRadius} 0 ${largeArc} 1 ${x2} ${y2}`;
   };
 
-  const sliderAnimatedProps = useAnimatedProps(() => {
-    const currentPercent = scoreProgress.value;
-    const angle = Math.PI + currentPercent * Math.PI;
-    const halfWidth = 0.03; // ~2-3 degrees either side for the pill
-    return {
-      d: describeArc(angle - halfWidth, angle + halfWidth),
-    };
+  const segmentPaths = segments.map((seg, i) => {
+    const previousVisiblePercent = segments.slice(0, i).reduce((sum, part) => sum + part.percent, 0);
+    const visibleStart = Math.PI + previousVisiblePercent * totalVisibleSegmentAngle + i * visualGapAngle;
+    const pathStart = visibleStart + capAngle;
+    const pathEnd = pathStart + Math.max(0.001, seg.percent * totalVisibleSegmentAngle - 2 * capAngle);
+    return { color: seg.color, d: describeArc(pathStart, pathEnd) };
   });
 
-  const sliderDotProps = useAnimatedProps(() => {
-    const currentPercent = scoreProgress.value;
-    const angle = Math.PI + currentPercent * Math.PI;
-    return {
-      cx: center + radius * Math.cos(angle),
-      cy: center + radius * Math.sin(angle),
-    };
-  });
+  const sliderAngle = Math.PI + scorePercent * Math.PI;
+  const sliderHalfWidth = 0.03;
+  const sliderPath = describeArc(sliderAngle - sliderHalfWidth, sliderAngle + sliderHalfWidth);
+  const sliderDot = {
+    cx: center + radius * Math.cos(sliderAngle),
+    cy: center + radius * Math.sin(sliderAngle),
+  };
 
   const innerTrackRadius = radius - 18;
 
@@ -115,40 +93,27 @@ export default function CreditGauge({ score = 660 }: { score?: number }) {
           fill="none"
         />
 
-        {/* Colored Segments */}
-        {segments.map((seg, i) => {
-          const pathInfo = segmentPaths[i];
-          const animatedProps = useAnimatedProps(() => {
-            const segPercentProgress = Math.max(0, Math.min(seg.percent, progress.value - pathInfo.previousVisiblePercent));
-            const progressRatio = segPercentProgress / seg.percent; 
-            if (progressRatio <= 0) return { d: 'M -1000 -1000' };
-            const currentPathAngle = progressRatio * pathInfo.maxPathAngle;
-            const arcEnd = pathInfo.pathStart + Math.max(currentPathAngle, 0.001); 
-            return { d: describeArc(pathInfo.pathStart, arcEnd) };
-          });
+        {segmentPaths.map((segment, index) => (
+          <Path
+            key={index}
+            d={segment.d}
+            stroke={segment.color}
+            strokeWidth={strokeWidth}
+            fill="none"
+            strokeLinecap="round"
+          />
+        ))}
 
-          return (
-            <AnimatedPath
-              key={i}
-              animatedProps={animatedProps}
-              stroke={seg.color}
-              strokeWidth={strokeWidth}
-              fill="none"
-              strokeLinecap="round"
-            />
-          );
-        })}
-
-        {/* Moving Slider Pill & Dot */}
-        <AnimatedPath
-          animatedProps={sliderAnimatedProps}
+        <Path
+          d={sliderPath}
           stroke={knobColor}
           strokeWidth={sliderWidth}
           fill="none"
           strokeLinecap="round"
         />
-        <AnimatedCircle
-          animatedProps={sliderDotProps}
+        <Circle
+          cx={sliderDot.cx}
+          cy={sliderDot.cy}
           r={4}
           fill="#FFFFFF"
         />

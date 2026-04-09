@@ -5,18 +5,29 @@ import ThemeToggle from '../components/ThemeToggle';
 import { useAuthStore } from '../store/useAuthStore';
 import FormInput from '../components/FormInput';
 import AnimatedButton from '../components/AnimatedButton';
-import { validateEmail, validatePassword } from '../utils/validation';
+import { validateEmail, validatePassword, validateConfirmPassword, validateFullName } from '../utils/validation';
 import { typography, radius, borders, spacing } from '../constants/theme';
-import { SignInScreenProps } from '../navigation/types';
 import { LinearGradient } from 'expo-linear-gradient';
 
-export default function SignInScreen({ navigation }: SignInScreenProps) {
+type AuthMode = 'signIn' | 'signUp';
+
+export default function SignInScreen() {
   const colors = useThemeStore((s) => s.colors);
-  const { signIn, error, clearError } = useAuthStore();
+  const { signIn, signUp, error, clearError } = useAuthStore();
+  const [mode, setMode] = useState<AuthMode>('signIn');
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<{ email?: string | null; password?: string | null }>({});
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errors, setErrors] = useState<Record<string, string | null>>({});
   const [loading, setLoading] = useState(false);
+
+  const switchMode = (nextMode: AuthMode) => {
+    if (nextMode === mode) return;
+    clearError();
+    setErrors({});
+    setMode(nextMode);
+  };
 
   const handleSignIn = async () => {
     const emailErr = validateEmail(email);
@@ -27,6 +38,22 @@ export default function SignInScreen({ navigation }: SignInScreenProps) {
     setLoading(true);
     clearError();
     await signIn(email, password);
+    setLoading(false);
+  };
+
+  const handleSignUp = async () => {
+    const fieldErrors = {
+      fullName: validateFullName(fullName),
+      email: validateEmail(email),
+      password: validatePassword(password),
+      confirmPassword: validateConfirmPassword(password, confirmPassword),
+    };
+    setErrors(fieldErrors);
+    if (Object.values(fieldErrors).some(Boolean)) return;
+
+    setLoading(true);
+    clearError();
+    await signUp(fullName.trim(), email.trim(), password);
     setLoading(false);
   };
 
@@ -47,8 +74,6 @@ export default function SignInScreen({ navigation }: SignInScreenProps) {
         >
           <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
             <View style={styles.mainContainer}>
-              <Text style={[styles.screenTitle, { color: colors.textSecondary }]}>Sign In</Text>
-              
               <View style={styles.headerGroup}>
                 <View style={[styles.logoContainer, { backgroundColor: colors.accent }]}>
                   <Text style={[typography.logo, { color: colors.textInverse }]}>P</Text>
@@ -70,19 +95,44 @@ export default function SignInScreen({ navigation }: SignInScreenProps) {
 
                 {/* Tab List */}
                 <View style={[styles.tabList, { backgroundColor: colors.tabListBg }]}>
-                  <View style={[styles.tabActive, { backgroundColor: colors.tabActiveBg, borderColor: colors.border }]}>
-                    <Text style={[typography.buttonText, { color: colors.textInverse }]}>Sign In</Text>
-                  </View>
                   <TouchableOpacity 
-                    style={styles.tabInactive} 
-                    onPress={() => navigation.navigate('SignUp')}
+                    style={[
+                      styles.tab,
+                      mode === 'signIn'
+                        ? [styles.tabActive, { backgroundColor: colors.tabActiveBg, borderColor: colors.border }]
+                        : styles.tabInactive,
+                    ]}
+                    onPress={() => switchMode('signIn')}
                   >
-                    <Text style={[typography.buttonText, { color: colors.textSecondary }]}>Sign Up</Text>
+                    <Text style={[typography.buttonText, { color: mode === 'signIn' ? colors.textInverse : colors.textSecondary }]}>
+                      Sign In
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    style={[
+                      styles.tab,
+                      mode === 'signUp'
+                        ? [styles.tabActive, { backgroundColor: colors.tabActiveBg, borderColor: colors.border }]
+                        : styles.tabInactive,
+                    ]}
+                    onPress={() => switchMode('signUp')}
+                  >
+                    <Text style={[typography.buttonText, { color: mode === 'signUp' ? colors.textInverse : colors.textSecondary }]}>
+                      Sign Up
+                    </Text>
                   </TouchableOpacity>
                 </View>
 
-                {/* Auth Screen Panel */}
                 <View style={styles.tabPanel}>
+                  {mode === 'signUp' ? (
+                    <FormInput
+                      label="Full Name"
+                      placeholder="Enter your full name"
+                      value={fullName}
+                      onChangeText={setFullName}
+                      error={errors.fullName}
+                    />
+                  ) : null}
                   <FormInput
                     label="Email"
                     placeholder="Enter your email"
@@ -99,14 +149,36 @@ export default function SignInScreen({ navigation }: SignInScreenProps) {
                     error={errors.password}
                     isPassword
                   />
+                  {mode === 'signUp' ? (
+                    <FormInput
+                      label="Confirm Password"
+                      placeholder="Confirm your password"
+                      value={confirmPassword}
+                      onChangeText={setConfirmPassword}
+                      error={errors.confirmPassword}
+                      isPassword
+                    />
+                  ) : null}
 
                   {error ? <Text style={[styles.authError, { color: colors.error }]}>{error}</Text> : null}
 
-                  <TouchableOpacity style={styles.forgotBtn}>
-                    <Text style={[typography.buttonText, { color: colors.textMain }]}>Forgot password?</Text>
-                  </TouchableOpacity>
+                  {mode === 'signIn' ? (
+                    <>
+                      <TouchableOpacity style={styles.forgotBtn}>
+                        <Text style={[typography.buttonText, { color: colors.textMain }]}>Forgot password?</Text>
+                      </TouchableOpacity>
 
-                  <AnimatedButton title="Sign In" onPress={handleSignIn} disabled={loading} variant="primary" />
+                      <AnimatedButton title="Sign In" onPress={handleSignIn} disabled={loading} variant="primary" />
+                    </>
+                  ) : (
+                    <AnimatedButton
+                      title="Create Account"
+                      onPress={handleSignUp}
+                      disabled={loading}
+                      variant="primary"
+                      style={{ marginTop: 16 }}
+                    />
+                  )}
                 </View>
               </View>
 
@@ -130,11 +202,6 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 400,
     alignItems: 'center',
-  },
-  screenTitle: {
-    alignSelf: 'flex-start',
-    fontSize: 14,
-    marginBottom: spacing.xl,
   },
   headerGroup: { 
     alignItems: 'center', 
@@ -163,21 +230,19 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     padding: 2,
   },
-  tabActive: { 
-    flex: 1, 
-    alignItems: 'center', 
-    justifyContent: 'center',
-    borderRadius: radius.card,
-    borderWidth: borders.thin,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-  },
-  tabInactive: { 
-    flex: 1, 
+  tab: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 4,
     paddingHorizontal: 8,
+  },
+  tabActive: { 
+    borderRadius: radius.card,
+    borderWidth: borders.thin,
+  },
+  tabInactive: { 
+    borderRadius: radius.card,
   },
   tabPanel: {
     flexDirection: 'column',

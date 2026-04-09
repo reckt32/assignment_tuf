@@ -62,11 +62,11 @@ npx expo start --web
 
 ## Screenshots
 
-![Home](qa/reference/Screenshot%20from%202026-04-08%2020-40-48.png)
-![Balances](qa/reference/Screenshot%20from%202026-04-08%2020-40-41.png)
-![Profile](qa/reference/Screenshot%20from%202026-04-08%2020-40-55.png)
-![Sign In](qa/reference/Screenshot%20from%202026-04-08%2020-40-09.png)
-![Sign Up](qa/reference/Screenshot%20from%202026-04-08%2020-40-35.png)
+![Home](qa/actual/Screenshot%from%2026-04-08%20-41-17.png)
+![Balances](qa/actual/Screenshot%from%2026-04-08%20-41-23.png)
+![Profile](qa/actual/Screenshot%from%2026-04-08%20-41-27.png)
+![Sign In](qa/actual/Screenshot%from%2026-04-08%20-41-37.png)
+![Sign Up](qa/actual/Screenshot%from%2026-04-08%20-42-58.png)
 
 ## Known Limitations
 

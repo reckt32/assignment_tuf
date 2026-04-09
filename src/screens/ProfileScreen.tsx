@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useThemeStore } from '../store/useThemeStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { useMonthlyStats } from '../hooks/useMonthlyStats';
-import AppHeader from '../components/AppHeader';
 import ProfilePreviewPanel from '../components/ProfilePreviewPanel';
 import ProfileEditForm from '../components/ProfileEditForm';
+import ThemeToggle from '../components/ThemeToggle';
 import { validateFullName, validateEmail, validatePassword, validateConfirmPassword } from '../utils/validation';
 import { User } from '../types';
 import { typography, spacing } from '../constants/theme';
@@ -73,7 +74,23 @@ export default function ProfileScreen() {
         />
       )}
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <AppHeader screenTitle={tab === 'preview' ? 'Profile' : 'Edit profile'} />
+        <View style={[styles.topBar, mode === 'light' && { backgroundColor: colors.background }]}>
+          <View style={styles.topBarLeft}>
+            <View style={[styles.miniLogo, { backgroundColor: colors.accent }]}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: colors.textInverse }}>P</Text>
+            </View>
+            <Text style={[typography.body, { fontWeight: '600', color: colors.textMain }]}>PayU</Text>
+          </View>
+          <View style={styles.topBarRight}>
+            <ThemeToggle />
+            <View style={styles.bellBtn}>
+              <MaterialCommunityIcons name="bell-outline" size={24} color={colors.textMain} />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>2</Text>
+              </View>
+            </View>
+          </View>
+        </View>
 
         <View style={styles.profileContainer}>
           <View style={styles.avatarSection}>
@@ -133,6 +150,30 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { paddingBottom: 140 },
+  topBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    backgroundColor: 'rgba(10, 10, 10, 0.6)',
+  },
+  topBarLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  miniLogo: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  topBarRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  bellBtn: { position: 'relative' },
+  badge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    width: 20,
+    height: 20,
+    backgroundColor: '#d53436',
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: { color: '#FFF', fontSize: 10, fontWeight: '700' },
   profileContainer: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,

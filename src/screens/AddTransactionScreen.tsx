@@ -5,7 +5,7 @@ import { useTransactionStore } from '../store/useTransactionStore';
 import FormInput from '../components/FormInput';
 import AnimatedButton from '../components/AnimatedButton';
 import CategoryPicker from '../components/CategoryPicker';
-import { validateAmount, validateDate } from '../utils/validation';
+import { validateAmount } from '../utils/validation';
 import { fontSize, spacing } from '../constants/typography';
 import { AddTransactionScreenProps } from '../navigation/types';
 
@@ -17,15 +17,12 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
   const [note, setNote] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [amountError, setAmountError] = useState<string | null>(null);
-  const [dateError, setDateError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
     const nextAmountError = validateAmount(amount);
-    const nextDateError = validateDate(date);
     setAmountError(nextAmountError);
-    setDateError(nextDateError);
-    if (nextAmountError || nextDateError) return;
+    if (nextAmountError) return;
 
     clearError();
     setLoading(true);
@@ -40,7 +37,6 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <Text style={[styles.screenTitle, { color: colors.textSecondary }]}>Add Transaction</Text>
         <Text style={[styles.title, { color: colors.text }]}>Add Transaction</Text>
 
         <FormInput
@@ -59,7 +55,6 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
           placeholder="2025-01-15"
           value={date}
           onChangeText={setDate}
-          error={dateError}
         />
 
         <FormInput
@@ -87,7 +82,6 @@ export default function AddTransactionScreen({ navigation }: AddTransactionScree
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   container: { flexGrow: 1, padding: spacing.xl, paddingTop: spacing.xxxl },
-  screenTitle: { fontSize: fontSize.md, marginBottom: spacing.sm },
   title: { fontSize: fontSize.xxl, fontWeight: '700', marginBottom: spacing.xl },
   submitError: { fontSize: fontSize.sm, marginTop: spacing.md, textAlign: 'center' },
 });

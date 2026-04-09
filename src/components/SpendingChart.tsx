@@ -1,37 +1,22 @@
-import React, { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, StyleSheet } from 'react-native';
 import Svg, { Rect, Defs, LinearGradient, Stop, Text as SvgText, Line } from 'react-native-svg';
-import Animated, { useSharedValue, useAnimatedProps, withTiming, Easing } from 'react-native-reanimated';
 import { useThemeStore } from '../store/useThemeStore';
-import { typography, spacing } from '../constants/theme';
+import { spacing } from '../constants/theme';
 
-const AnimatedRect = Animated.createAnimatedComponent(Rect);
-
-function BarItem({ x, width, maxHeight, amount, maxAmount, delay, gradientId, trackColor }: {
-  x: number; width: number; maxHeight: number; amount: number; maxAmount: number; delay: number; gradientId: string; trackColor: string;
+function BarItem({ x, width, maxHeight, amount, maxAmount, gradientId, trackColor }: {
+  x: number; width: number; maxHeight: number; amount: number; maxAmount: number; gradientId: string; trackColor: string;
 }) {
-  const heightValue = useSharedValue(0);
   const barHeight = maxAmount > 0 ? Math.max((amount / maxAmount) * maxHeight, 4) : 0;
-
-  useEffect(() => {
-    heightValue.value = withTiming(barHeight, {
-      duration: 800,
-      easing: Easing.out(Easing.cubic),
-    });
-  }, [barHeight]);
-
-  const animatedProps = useAnimatedProps(() => ({
-    height: heightValue.value,
-    y: maxHeight - heightValue.value,
-  }));
 
   return (
     <>
       <Rect x={x} y={0} width={width} height={maxHeight} rx={width / 2} fill={trackColor} />
-      <AnimatedRect
-        animatedProps={animatedProps}
+      <Rect
         x={x}
+        y={maxHeight - barHeight}
         width={width}
+        height={barHeight}
         rx={width / 2}
         fill={`url(#${gradientId})`}
       />
@@ -43,7 +28,6 @@ export default function SpendingChart() {
   const colors = useThemeStore((s) => s.colors);
   const mode = useThemeStore((s) => s.mode);
   
-  // Dummy 6-month or 6-category data matching Figma layout lengths
   const data = [
     { label: 'Nov', amount: 80 },
     { label: 'Dec', amount: 150 },
@@ -53,7 +37,6 @@ export default function SpendingChart() {
     { label: 'Apr', amount: 140 },
   ];
 
-  // Adjust dimensions to fit nicely within screen padding
   const chartWidth = 320;
   const chartHeight = 150;
   const barWidth = 20;
@@ -88,7 +71,6 @@ export default function SpendingChart() {
                 maxHeight={chartHeight}
                 amount={d.amount}
                 maxAmount={maxAmount}
-                delay={i * 100}
                 gradientId="barGradient"
                 trackColor={colors.cardAlt === colors.border ? colors.border : mode === 'dark' ? '#262626' : colors.cardAlt}
               />
@@ -96,7 +78,6 @@ export default function SpendingChart() {
                 x={x + barWidth / 2}
                 y={chartHeight + 20}
                 fontSize={10}
-                fontFamily="Inter-Medium"
                 fill={colors.textSecondary}
                 textAnchor="middle"
               >

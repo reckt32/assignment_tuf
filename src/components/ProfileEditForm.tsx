@@ -3,8 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useThemeStore } from '../store/useThemeStore';
 import FormInput from './FormInput';
 import AnimatedButton from './AnimatedButton';
-import ThemeToggle from './ThemeToggle';
-import { radius, spacing, typography } from '../constants/theme';
+import { spacing, typography, radius } from '../constants/theme';
 
 interface ProfileEditFormProps {
   fullName: string;
@@ -32,11 +31,6 @@ export default function ProfileEditForm(props: ProfileEditFormProps) {
       <FormInput label="Password" value={props.password} onChangeText={props.onPasswordChange} error={props.errors.password} placeholder="Create a password" isPassword />
       <FormInput label="Confirm Password" value={props.confirmPassword} onChangeText={props.onConfirmPasswordChange} error={props.errors.confirmPassword} placeholder="Confirm your password" isPassword />
 
-      <View style={[styles.themeRow, { backgroundColor: colors.cardAlt }]}>
-        <Text style={[typography.body, { color: colors.textMain, fontWeight: '500' }]}>Theme</Text>
-        <ThemeToggle />
-      </View>
-
       {props.authError ? <Text style={[styles.error, { color: colors.error }]}>{props.authError}</Text> : null}
 
       <AnimatedButton variant="solid" title="Update Details" onPress={props.onSubmit} disabled={props.saving} />
@@ -55,15 +49,6 @@ const styles = StyleSheet.create({
   container: {
     marginTop: spacing.md,
     paddingHorizontal: spacing.sm,
-  },
-  themeRow: {
-    marginBottom: spacing.lg,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
   },
   error: {
     fontSize: 12,

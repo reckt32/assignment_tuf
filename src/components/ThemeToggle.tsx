@@ -11,7 +11,7 @@ export default function ThemeToggle() {
       <MaterialCommunityIcons
         name={mode === 'dark' ? 'weather-sunny' : 'weather-night'}
         size={22}
-        color={colors.text}
+        color={colors.textMain}
       />
     </TouchableOpacity>
   );
